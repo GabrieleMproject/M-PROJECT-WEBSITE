@@ -19,7 +19,7 @@ export default function PrivacyPolicy() {
             Sede Legale: Via Civati 23, 22031 Albavilla (CO)<br/>
             P.IVA: 0431 4510134<br/>
             Email: <a href="mailto:info@mprojectsrl.it" className="text-blue-600 hover:underline">info@mprojectsrl.it</a><br/>
-            PEC: info@mproject.it
+            PEC: <a href="mailto:infomproject@pec.it" className="text-blue-600 hover:underline">infomproject@pec.it</a>
           </p>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">2. Tipologia di Dati Trattati e Finalità</h2>
