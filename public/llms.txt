@@ -1,0 +1,28 @@
+# M Project S.r.l.
+
+> Software house italiana con sede ad Albavilla (Como), specializzata nello sviluppo di software gestionali cloud su misura, piattaforme SaaS, applicazioni mobile iOS/Android e automazioni con Intelligenza Artificiale per PMI, studi professionali e imprese di servizi in Italia e UE.
+
+## Identita Societaria
+- **Ragione sociale:** M Project S.r.l.
+- **Partita IVA / Codice Fiscale:** IT04314510134
+- **REA:** CO-435726
+- **Sede legale:** Via Civati 23, 22031 Albavilla (CO), Italia
+- **Area operativa:** Como, Lecco, Lombardia, tutta Italia e Unione Europea (da remoto e in presenza)
+
+## Servizi B2B su Misura
+- **Software Gestionali Cloud & Piattaforme SaaS:** Gestionali operativi verticali per PMI, imprese di manutenzione/servizi e studi professionali, portali clienti dedicati, integrazioni con fatturazione elettronica e sistemi esistenti.
+- **Automazione & Intelligenza Artificiale:** Lettura e smistamento automatico di email, fatture, DDT, scontrini e documenti tecnici con controllo umano (Human-in-the-Loop) e workflow operativi personalizzati.
+- **App Mobile iOS e Android:** Sviluppo e pubblicazione su Apple App Store e Google Play, Web App e PWA mobile-first per squadre tecniche sul campo e clienti finali.
+- **Siti Web & E-Commerce ad Alte Prestazioni:** Piattaforme moderne ottimizzate per velocita, SEO tradizionale e visibilita sui motori AI (GEO / ChatGPT Discovery).
+
+## Brand Proprietari del Gruppo
+- **CondoFAST** (https://condofast.it): Gestionale cloud e app mobile (Apple App Store e Google Play) per amministratori di condominio in Italia. Copre contabilita art. 1130-bis c.c., lavori straordinari art. 1135 c.c., F24 con ritenute 4%, riconciliazione bancaria bonifici parlanti, detrazioni Bonus Casa, Registro Anagrafe Sicurezza (RAS), Fascicolo GDPR 1-Click e Archivio passaggi di consegne .ZIP.
+- **PeakDock** (https://www.peakdock.it): Brand e-commerce di supporti da parete minimalisti in PETG tecnico ad alta densita (Snowboard, Sci e maschere MTB/Moto), progettati con design scandinavo e prodotti in Italia, con kit fissaggio Fischer DuoPower o 3M VHB incluso.
+
+## Contatti Ufficiali
+- **Sito web:** https://mprojectsrl.it
+- **Pagina contatti e preventivi:** https://mprojectsrl.it/contact
+- **Email:** info@mprojectsrl.it
+- **Telefono:** +39 393 304 9952
+- **WhatsApp:** https://wa.me/393933049952
+- **PEC:** infomproject@pec.it

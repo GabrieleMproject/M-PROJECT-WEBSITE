@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3'
 import Navbar from './components/Navbar'
@@ -10,10 +10,15 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsAndConditions from './pages/TermsAndConditions'
 import CookieBanner from './components/CookieBanner'
 import ScrollToTop from './components/ScrollToTop'
+import FloatingWhatsApp from './components/FloatingWhatsApp'
+import { captureAttribution } from './lib/attribution'
 
 function App() {
-  // Nota: Questa è una dummy key. In produzione servirà la vera Site Key.
   const reCaptchaKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
+
+  useEffect(() => {
+    captureAttribution();
+  }, []);
 
   return (
     <GoogleReCaptchaProvider reCaptchaKey={reCaptchaKey}>
@@ -28,6 +33,7 @@ function App() {
           <Route path="/termini-e-condizioni" element={<TermsAndConditions />} />
         </Routes>
         <Footer />
+        <FloatingWhatsApp />
         <CookieBanner />
       </div>
     </GoogleReCaptchaProvider>

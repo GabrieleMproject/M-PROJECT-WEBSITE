@@ -87,7 +87,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const { name, email, subject, service, message, recaptchaToken } = req.body || {};
+  const { name, email, phone, subject, service, message, attribution, recaptchaToken } = req.body || {};
 
   if (!name || !email || !message) {
     return res.status(400).json({ error: 'Nome, email e messaggio sono obbligatori.' });
@@ -118,9 +118,13 @@ export default async function handler(req, res) {
   // 3. Sanitizzazione HTML di tutti gli input utente
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
+  const safePhone = escapeHtml(phone);
   const safeSubject = escapeHtml(subject);
   const safeService = escapeHtml(service);
   const safeMessage = escapeHtml(message);
+  const safeChannel = escapeHtml(attribution?.channel || 'Diretto');
+  const safeReferrer = escapeHtml(attribution?.referrer || '');
+  const safeLanding = escapeHtml(attribution?.landingPath || '');
 
   try {
     const resend = new Resend(apiKey);
@@ -133,7 +137,7 @@ export default async function handler(req, res) {
       from: fromEmail,
       to: 'info@mprojectsrl.it',
       reply_to: email,
-      subject: subject ? `[Richiesta Sito] ${safeSubject}` : `Nuova richiesta da ${safeName}`,
+      subject: subject ? `[Richiesta Sito${safeChannel !== 'Diretto' ? ` · ${safeChannel}` : ''}] ${safeSubject}` : `Nuova richiesta da ${safeName}${safeChannel !== 'Diretto' ? ` (${safeChannel})` : ''}`,
       html: `
         <div style="font-family: sans-serif; padding: 20px; color: #333; max-width: 600px; margin: 0 auto; border: 1px solid #eaeaea; border-radius: 8px;">
           <h2 style="color: #0052CC; margin-top: 0;">Nuova richiesta dal sito web</h2>
@@ -146,9 +150,17 @@ export default async function handler(req, res) {
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Email:</strong></td>
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><a href="mailto:${safeEmail}">${safeEmail}</a></td>
             </tr>
+            ${safePhone ? `<tr>
+              <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Telefono:</strong></td>
+              <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${safePhone}</td>
+            </tr>` : ''}
             <tr>
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Servizio:</strong></td>
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${safeService || 'Nessuno specificato'}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Provenienza:</strong></td>
+              <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${safeChannel}${safeLanding ? ` (${safeLanding})` : ''}${safeReferrer ? ` · Ref: ${safeReferrer}` : ''}</td>
             </tr>
           </table>
           <h3 style="margin-top: 20px; color: #333;">Messaggio:</h3>
