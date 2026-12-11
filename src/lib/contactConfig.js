@@ -1,5 +1,8 @@
 export const CONTACT_INFO = {
   companyName: 'M PROJECT S.R.L.',
+  legalFormNote: 'Società con socio unico',
+  shareCapital: '€ 2.500,00 i.v.',
+  businessRegister: 'Registro delle Imprese di Como-Lecco',
   vat: '04314510134',
   vatEu: 'IT04314510134',
   rea: 'CO-435726',

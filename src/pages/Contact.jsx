@@ -227,14 +227,14 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
               className="mt-1 h-4 w-4 rounded border-slate-300 text-[#16375A] focus:ring-[#16375A]"
             />
             <label htmlFor="privacy" className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              Ho letto e accetto la{' '}
+              Ho letto la{' '}
               <Link
                 to={PRODUCT_LEGAL_LINKS.mproject.privacy}
                 className="text-[#16375A] font-medium underline underline-offset-2"
               >
                 Privacy Policy
               </Link>{' '}
-              e acconsento al trattamento dei dati per la gestione della mia richiesta.
+              e prendo atto del trattamento dei dati ai fini della gestione della mia richiesta.
             </label>
           </div>
 
@@ -384,9 +384,15 @@ export default function Contact() {
                   <div className="flex items-start gap-3">
                     <Building2 className="w-4 h-4 text-[#16375A] shrink-0 mt-1" strokeWidth={1.75} />
                     <div>
-                      <p className="font-semibold text-[#0F172A]">{CONTACT_INFO.companyName}</p>
-                      <p className="text-xs text-[#64748B] mt-0.5">
-                        P.IVA {CONTACT_INFO.vatEu} · REA {CONTACT_INFO.rea}
+                      <p className="font-semibold text-[#0F172A]">
+                        {CONTACT_INFO.companyName} — {CONTACT_INFO.legalFormNote}
+                      </p>
+                      <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+                        C.F. e N. Iscr. {CONTACT_INFO.businessRegister}: {CONTACT_INFO.vat} · P.IVA:{' '}
+                        {CONTACT_INFO.vatEu} · REA: {CONTACT_INFO.rea}
+                      </p>
+                      <p className="text-xs text-[#64748B] mt-0.5 leading-relaxed">
+                        Capitale Sociale: {CONTACT_INFO.shareCapital}
                       </p>
                     </div>
                   </div>

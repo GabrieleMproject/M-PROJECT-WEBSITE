@@ -43,13 +43,17 @@ export default function PrivacyPolicy() {
                 1. Titolare del Trattamento
               </h2>
               <div className="rounded-xl border border-slate-200 bg-[#FAFAFB] p-5 text-sm space-y-1">
-                <p className="font-semibold text-[#0F172A]">{CONTACT_INFO.companyName}</p>
+                <p className="font-semibold text-[#0F172A]">
+                  {CONTACT_INFO.companyName} — Società con socio unico
+                </p>
                 <p>
                   Sede Legale: {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2}
                 </p>
                 <p>
-                  P.IVA / C.F.: {CONTACT_INFO.vatEu} ({CONTACT_INFO.vat}) · REA: {CONTACT_INFO.rea}
+                  Registro delle Imprese di Como-Lecco · C.F. e N. Iscr.: {CONTACT_INFO.vat} ·
+                  P.IVA: {CONTACT_INFO.vatEu} · REA: {CONTACT_INFO.rea}
                 </p>
+                <p>Capitale Sociale: € 2.500,00 i.v.</p>
                 <p>Telefono / WhatsApp: {CONTACT_INFO.phoneDisplay}</p>
                 <p>
                   Email:{' '}

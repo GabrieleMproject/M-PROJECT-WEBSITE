@@ -40,14 +40,19 @@ export default function Footer() {
               Software house italiana dedicata a gestionali cloud, automazioni AI e app mobile su misura per imprese e studi professionali.
             </p>
             <div className="text-xs text-slate-400 space-y-1.5 pt-2 leading-relaxed">
-              <p className="text-slate-200 font-medium">{CONTACT_INFO.companyName}</p>
+              <p className="text-slate-200 font-medium">
+                {CONTACT_INFO.companyName} — {CONTACT_INFO.legalFormNote}
+              </p>
               <p>
                 {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2}
               </p>
               <p>
-                P.IVA {CONTACT_INFO.vatEu} · REA {CONTACT_INFO.rea}
+                C.F. e N. Iscr. {CONTACT_INFO.businessRegister}: {CONTACT_INFO.vat} · P.IVA:{' '}
+                {CONTACT_INFO.vatEu} · REA: {CONTACT_INFO.rea}
               </p>
-              <p>PEC {CONTACT_INFO.pec}</p>
+              <p>
+                Capitale Sociale: {CONTACT_INFO.shareCapital} · PEC: {CONTACT_INFO.pec}
+              </p>
             </div>
           </div>
 
