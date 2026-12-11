@@ -3,286 +3,361 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
+  CheckCircle2,
   Cpu,
   Globe,
   Layers,
-  Mail,
-  Phone,
-  Smartphone,
   ShieldCheck,
+  Smartphone,
 } from 'lucide-react';
+import ArchitectureBlueprint from '../components/ArchitectureBlueprint';
+import ComparisonTable from '../components/ComparisonTable';
+import ProcessTimeline from '../components/ProcessTimeline';
+import FaqAccordion from '../components/FaqAccordion';
+import ContactCtaBand from '../components/ContactCtaBand';
 import CondoFastLogo from '../components/CondoFastLogo';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import peakdockLogo from '../assets/peakdock-logo.svg';
-import { CONTACT_INFO, buildWhatsAppUrl } from '../lib/contactConfig';
+import { buildWhatsAppUrl } from '../lib/contactConfig';
+import { SERVICES_LIST } from '../data/servicesData';
+import { HOME_FAQS, SECTOR_USE_CASES } from '../data/engineeringData';
 
-const SERVICES = [
-  {
-    icon: Layers,
-    title: 'Software Gestionali Cloud su Misura',
-    description:
-      'Progettiamo gestionali operativi verticali, portali clienti e piattaforme SaaS per PMI, imprese di manutenzione/servizi e studi professionali, integrati con fatturazione elettronica e flussi aziendali.',
-  },
-  {
-    icon: Cpu,
-    title: 'Automazioni & Intelligenza Artificiale',
-    description:
-      'Automatizziamo lettura email, fatture, DDT, scontrini e documenti tecnici con estrazione dati AI e controllo umano (Human-in-the-Loop) per azzerare il data entry ripetitivo.',
-  },
-  {
-    icon: Smartphone,
-    title: 'App Mobile iOS, Android & PWA',
-    description:
-      'Realizziamo applicazioni mobile pubblicate su Apple App Store e Google Play e Web App mobile-first pensate per squadre tecniche sul campo e clienti finali.',
-  },
-  {
-    icon: Globe,
-    title: 'Siti Web, E-Commerce & AI Discovery',
-    description:
-      'Costruiamo siti veloci, conformi GDPR e strutturati fin dal codice per essere trovati facilmente sia su Google sia nei nuovi motori di ricerca AI come ChatGPT.',
-  },
-];
-
-const FAQS = [
-  {
-    q: 'Che tipo di progetti realizza M Project S.r.l.?',
-    a: 'Sviluppiamo software gestionali cloud su misura, piattaforme SaaS, app mobile iOS/Android, siti web ad alte prestazioni e automazioni aziendali basate su Intelligenza Artificiale, oltre ai nostri brand proprietari CondoFAST e PeakDock.',
-  },
-  {
-    q: 'Dove operate e lavorate anche da remoto?',
-    a: 'La nostra sede legale è ad Albavilla (Como). Affianchiamo aziende e studi in presenza tra Como, Lecco e Lombardia, e operiamo da remoto in tutta Italia e nell’Unione Europea.',
-  },
-  {
-    q: 'Come funziona la richiesta di un preventivo per un software su misura?',
-    a: 'Partiamo da una breve call conoscitiva gratuita di 15–20 minuti per capire i flussi operativi della tua azienda. Entro pochi giorni consegniamo una proposta chiara a fasi, con tempi certi, costi trasparenti e infrastruttura cloud conforme GDPR UE.',
-  },
-  {
-    q: 'Qual è il modo più veloce per contattarvi?',
-    a: 'Puoi scriverci direttamente su WhatsApp o chiamare il +39 393 304 9952, inviare una mail a info@mprojectsrl.it oppure compilare il modulo nella pagina Contatti.',
-  },
-];
+const SERVICE_ICONS = {
+  Layers,
+  Cpu,
+  Smartphone,
+  Globe,
+};
 
 export default function Home() {
   return (
-    <main className="flex-grow pt-28 md:pt-36 pb-20 px-6">
-      {/* Hero Section */}
-      <section className="max-w-5xl mx-auto text-center space-y-7">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-semibold text-xs sm:text-sm">
-          <ShieldCheck className="w-4 h-4 shrink-0" />
-          <span>Software House Italiana · Como &amp; Italia · Infrastruttura GDPR UE</span>
-        </div>
+    <main id="main-content" className="flex-grow pt-16 lg:pt-[72px]">
+      {/* Hero Section — Swiss Engineering 2 Columns */}
+      <section className="bg-swiss-grid border-b border-slate-200 py-14 sm:py-20 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white border border-slate-200 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] text-[#16375A]">
+                <span className="w-2 h-2 rounded-full bg-[#0284C7] shrink-0" aria-hidden="true" />
+                <span>Software House B2B · Albavilla (CO) · Italia &amp; UE</span>
+              </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 leading-[1.08]">
-          Sviluppiamo software e AI <br className="hidden md:block" />
-          <span className="text-blue-600">che fanno lavorare meglio.</span>
-        </h1>
+              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-[#0F172A] leading-[1.08] text-balance">
+                Software house B2B per gestionali cloud,{' '}
+                <span className="text-[#16375A]">automazioni AI e app mobile</span> su misura.
+              </h1>
 
-        <p className="text-lg sm:text-xl md:text-2xl text-gray-600 font-light max-w-3xl mx-auto leading-relaxed">
-          M Project S.r.l. progetta gestionali cloud su misura, piattaforme SaaS, app mobile e automazioni AI per PMI e professionisti — ed è la società dietro i brand <strong>CondoFAST</strong> e <strong>PeakDock</strong>.
-        </p>
+              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl">
+                <strong>M Project S.r.l.</strong> progetta e sviluppa software gestionali cloud, piattaforme SaaS, app mobile iOS/Android e automazioni aziendali secondo il principio ingegneristico{' '}
+                <strong>“Livello 0 = Zero AI”</strong> con controllo umano obbligatorio e Zero Vendor Lock-In. La solidità delle nostre architetture è comprovata in produzione dai brand proprietari{' '}
+                <strong>CondoFAST</strong> e <strong>PeakDock</strong>.
+              </p>
 
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <Link
-            to="/contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base px-7 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5"
-          >
-            <span>Richiedi una Consulenza</span>
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-          <a
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-base px-7 py-4 rounded-full shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
-          >
-            <WhatsAppIcon className="w-5 h-5" />
-            <span>Scrivici su WhatsApp</span>
-          </a>
-        </div>
-      </section>
+              <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2 bg-[#16375A] hover:bg-[#1E4976] text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg transition-colors"
+                >
+                  <span>Richiedi Analisi Tecnica</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={2} />
+                </Link>
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg transition-colors"
+                >
+                  <WhatsAppIcon className="w-5 h-5" />
+                  <span>Scrivici su WhatsApp</span>
+                </a>
+                <Link
+                  to="/metodo"
+                  className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-[#16375A] hover:text-[#2563EB] px-3 py-2.5 transition-colors"
+                >
+                  <span>Scopri il Metodo</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
 
-      {/* Services Section */}
-      <section id="servizi" className="max-w-6xl mx-auto mt-24 md:mt-32 scroll-mt-28">
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Soluzioni B2B</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-            Ingegneria software su misura per la tua azienda
-          </h2>
-          <p className="text-gray-600 text-base md:text-lg">
-            Dalla prima analisi operativa fino al rilascio in cloud, con un unico interlocutore tecnico e zero burocrazia.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-          {SERVICES.map((service) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={service.title}
-                className="bg-white/80 backdrop-blur-md border border-gray-200/80 shadow-md hover:shadow-xl rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center mb-5">
-                  <Icon className="w-6 h-6" />
+              {/* 3 Factual Engineering Proofs */}
+              <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="bg-white border border-slate-200 rounded-lg px-3.5 py-3">
+                  <p className="font-mono text-[11px] font-semibold text-[#0369A1]">LAYER 0</p>
+                  <p className="text-xs font-bold text-[#0F172A] mt-0.5">Deterministico · 0 € Token</p>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{service.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{service.description}</p>
+                <div className="bg-white border border-slate-200 rounded-lg px-3.5 py-3">
+                  <p className="font-mono text-[11px] font-semibold text-[#0369A1]">CLOUD UE</p>
+                  <p className="text-xs font-bold text-[#0F172A] mt-0.5">GDPR · RLS · DPA Art. 28</p>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-lg px-3.5 py-3">
+                  <p className="font-mono text-[11px] font-semibold text-[#0369A1]">PRODUZIONE</p>
+                  <p className="text-xs font-bold text-[#0F172A] mt-0.5">App Store &amp; Google Play</p>
+                </div>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Proprietary Brands Section */}
-      <section id="progetti" className="max-w-6xl mx-auto mt-24 md:mt-32 scroll-mt-28">
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-600">I Nostri Brand</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-            Prodotti proprietari sviluppati in casa
-          </h2>
-          <p className="text-gray-600 text-base md:text-lg">
-            Oltre ai progetti su misura per le imprese, creiamo e gestiamo piattaforme e brand digitali proprietari.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {/* CondoFAST Card */}
-          <div className="group h-full bg-white/85 backdrop-blur-md border border-gray-200/80 shadow-lg hover:shadow-2xl rounded-3xl p-9 md:p-11 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-4 mb-6">
-                <CondoFastLogo size={42} theme="light" />
-                <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 shrink-0">
-                  SaaS B2B · Live
-                </span>
-              </div>
-              <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                Il gestionale cloud di nuova generazione con App Mobile iOS e Android per gli studi di amministrazione condominiale italiani: contabilità art. 1130-bis, F24 con ritenute 4%, riconciliazione bancaria, Registro Sicurezza RAS e Fascicolo GDPR.
-              </p>
             </div>
-            <div className="mt-9 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-4">
-              <Link
-                to="/condofast"
-                className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold transition-colors"
-              >
-                <span>Scheda prodotto</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href="https://condofast.it"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-gray-700 hover:text-gray-900 font-medium transition-colors"
-              >
-                <span>Visita condofast.it</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
 
-          {/* PeakDock Card */}
-          <div className="group h-full bg-white/85 backdrop-blur-md border border-gray-200/80 shadow-lg hover:shadow-2xl rounded-3xl p-9 md:p-11 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-4 mb-6">
-                <img
-                  src={peakdockLogo}
-                  alt="PeakDock Logo"
-                  className="h-9 md:h-10 w-auto"
-                />
-                <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
-                  E-Commerce &amp; 3D
-                </span>
-              </div>
-              <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                Il brand direct-to-consumer di M Project S.r.l. dedicato a supporti da parete minimalisti ingegnerizzati in Italia in PETG ad alta densità per Snowboard, Sci e maschere MTB/Moto, con configuratore 3D interattivo e fissaggio Fischer DuoPower o 3M VHB.
-              </p>
-            </div>
-            <div className="mt-9 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-4">
-              <a
-                href="https://www.peakdock.it"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-slate-900 hover:text-blue-600 font-semibold transition-colors"
-              >
-                <span>Visita peakdock.it</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+            {/* Right Interactive Architecture Blueprint */}
+            <div className="lg:col-span-5">
+              <ArchitectureBlueprint />
             </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section id="faq" className="max-w-4xl mx-auto mt-24 md:mt-32 scroll-mt-28">
-        <div className="text-center mb-10 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Domande Frequenti</p>
-          <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
-            Come lavoriamo con aziende e studi
-          </h2>
-        </div>
-
-        <div className="space-y-4">
-          {FAQS.map((item) => (
-            <details
-              key={item.q}
-              className="group bg-white/80 backdrop-blur-md border border-gray-200/80 rounded-2xl p-6 shadow-sm open:shadow-md transition-all"
-            >
-              <summary className="font-bold text-gray-900 text-base md:text-lg cursor-pointer list-none flex items-center justify-between gap-4">
-                <span>{item.q}</span>
-                <span className="text-blue-600 text-xl font-normal group-open:rotate-45 transition-transform shrink-0">+</span>
-              </summary>
-              <p className="mt-3 text-gray-600 leading-relaxed">{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      {/* Direct Contact CTA Banner */}
-      <section className="max-w-5xl mx-auto mt-24">
-        <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 rounded-[2rem] p-8 sm:p-12 md:p-14 text-white shadow-2xl">
-          <div className="grid md:grid-cols-5 gap-8 items-center">
-            <div className="md:col-span-3 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-widest text-blue-300">Contatto Rapido</p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
-                Hai un progetto software o vuoi digitalizzare la tua azienda?
+      <div className="py-16 lg:py-24 space-y-20 lg:space-y-28">
+        {/* 4 B2B Services Section */}
+        <section id="servizi" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
+                SOLUZIONI B2B SU MISURA
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A]">
+                Quattro aree ingegneristiche integrate
               </h2>
-              <p className="text-blue-100/90 text-base md:text-lg leading-relaxed">
-                Parla direttamente con il nostro team tecnico. Rispondiamo velocemente via WhatsApp, telefono, email o modulo dedicato.
+              <p className="text-base text-[#475569] leading-relaxed">
+                Dalla mappatura operativa fino al rilascio in cloud europeo, con un unico interlocutore tecnico e zero intermediari.
               </p>
             </div>
-            <div className="md:col-span-2 flex flex-col gap-3">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors shadow-lg"
-              >
-                <WhatsAppIcon className="w-5 h-5" />
-                <span>Scrivici su WhatsApp</span>
-              </a>
-              <a
-                href={CONTACT_INFO.phoneHref}
-                className="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                <span>{CONTACT_INFO.phoneDisplay}</span>
-              </a>
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium px-6 py-3.5 rounded-xl transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-                <span>{CONTACT_INFO.email}</span>
-              </a>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-white text-slate-900 hover:bg-blue-50 font-semibold px-6 py-3.5 rounded-xl transition-colors"
-              >
-                <span>Compila il modulo richiesta</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+            <Link
+              to="/metodo"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16375A] hover:text-[#2563EB] shrink-0 transition-colors"
+            >
+              <span>Vedi architettura e garanzie</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-        </div>
-      </section>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {SERVICES_LIST.map((service) => {
+              const Icon = SERVICE_ICONS[service.iconName] || Layers;
+              return (
+                <article
+                  key={service.slug}
+                  className="bg-white border border-slate-200 hover:border-slate-300 rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-all hover:shadow-xs"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <div className="w-11 h-11 rounded-lg bg-slate-100 border border-slate-200 text-[#16375A] flex items-center justify-center">
+                        <Icon className="w-5 h-5" strokeWidth={1.75} />
+                      </div>
+                      <span className="font-mono text-xs font-semibold text-[#64748B]">
+                        SERVIZIO {service.code}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl font-bold text-[#0F172A] mb-2.5">{service.navTitle}</h3>
+                    <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-5">
+                      {service.shortDescription}
+                    </p>
+
+                    <ul className="space-y-2 mb-6">
+                      {service.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2 text-xs sm:text-sm text-[#475569] leading-snug"
+                        >
+                          <CheckCircle2
+                            className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5"
+                            strokeWidth={2}
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-100">
+                    <Link
+                      to={service.path}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16375A] hover:text-[#2563EB] transition-colors"
+                    >
+                      <span>Approfondisci {service.navTitle}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Proprietary Brands — Engineering Proof in Production */}
+        <section id="progetti" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+          <div className="max-w-3xl mb-10 space-y-2.5">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
+              PROVA INGEGNERISTICA IN PRODUZIONE
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A]">
+              Prodotti proprietari progettati e gestiti in casa
+            </h2>
+            <p className="text-base text-[#475569] leading-relaxed">
+              Le stesse architetture cloud, mobile ed e-commerce che progettiamo per le aziende clienti sono operative ogni giorno sui brand proprietari di M Project S.r.l.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* CondoFAST */}
+            <article className="group bg-white border border-slate-200 hover:border-slate-300 rounded-xl p-7 sm:p-9 flex flex-col justify-between transition-all">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                  <CondoFastLogo size={38} theme="light" />
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#EFF6FF] text-[#16375A] border border-blue-200">
+                    SAAS B2B · LIVE
+                  </span>
+                </div>
+                <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-5">
+                  Piattaforma SaaS cloud e App Mobile ufficiale su Apple App Store e Google Play per studi di amministrazione condominiale in Italia: contabilità art. 1130-bis c.c., lavori straordinari art. 1135 c.c., F24 ritenute 4%, riconciliazione bancaria, Registro Sicurezza RAS, Fascicolo GDPR e archivio passaggi di consegne .ZIP.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  <span className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 text-[#475569]">
+                    PostgreSQL Multi-Tenant RLS
+                  </span>
+                  <span className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 text-[#475569]">
+                    iOS App Store &amp; Google Play
+                  </span>
+                  <span className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 text-[#475569]">
+                    AI Documentale + HITL
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                <Link
+                  to="/condofast"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16375A] hover:text-[#2563EB] transition-colors"
+                >
+                  <span>Scheda tecnica</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href="https://condofast.it"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors"
+                >
+                  <span>condofast.it</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://apps.apple.com/it/app/id6834401160"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-[#64748B] hover:text-[#16375A] transition-colors"
+                >
+                  <span>App Store</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://play.google.com/store/apps/details?id=it.mprojectsrl.condofast"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-[#64748B] hover:text-[#16375A] transition-colors"
+                >
+                  <span>Google Play</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </article>
+
+            {/* PeakDock */}
+            <article className="group bg-white border border-slate-200 hover:border-slate-300 rounded-xl p-7 sm:p-9 flex flex-col justify-between transition-all">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                  <img
+                    src={peakdockLogo}
+                    alt="PeakDock"
+                    width={180}
+                    height={38}
+                    className="h-9 w-auto"
+                  />
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-[#0F172A] border border-slate-200">
+                    E-COMMERCE &amp; 3D · D2C
+                  </span>
+                </div>
+                <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-5">
+                  Brand proprietario direct-to-consumer di supporti da parete minimalisti ingegnerizzati in Italia in PETG ad alta densità per Snowboard, Sci e maschere MTB/Moto. Piattaforma e-commerce con configuratore 3D interattivo, calcolo prezzi e coupon blindati lato server, webhook verificati e conformità GPSR UE.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  <span className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 text-[#475569]">
+                    Configuratore 3D WebGL
+                  </span>
+                  <span className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 text-[#475569]">
+                    Checkout Server-Side Zero-Trust
+                  </span>
+                  <span className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 text-[#475569]">
+                    AI Discovery Ready
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                <a
+                  href="https://www.peakdock.it"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16375A] hover:text-[#2563EB] transition-colors"
+                >
+                  <span>Visita peakdock.it</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <Link
+                  to="/servizi/ai-discovery-geo"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors"
+                >
+                  <span>Architettura E-Commerce &amp; GEO</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        {/* Sector Use Cases (Anonymous) */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10 space-y-2.5">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
+              AMBITI OPERATIVI B2B
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A]">
+              Settori in cui progettiamo soluzioni verticali
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SECTOR_USE_CASES.map((item) => (
+              <div
+                key={item.code}
+                className="bg-white border border-slate-200 rounded-xl p-6 space-y-3"
+              >
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#0369A1]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#0284C7]" />
+                  <span>{item.code}</span>
+                </div>
+                <h3 className="text-lg font-bold text-[#0F172A] leading-snug">{item.sector}</h3>
+                <p className="text-sm text-[#475569] leading-relaxed">{item.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Comparison Table */}
+        <ComparisonTable />
+
+        {/* Process Timeline */}
+        <ProcessTimeline />
+
+        {/* FAQ */}
+        <FaqAccordion
+          items={HOME_FAQS}
+          eyebrow="DOMANDE FREQUENTI"
+          title="Come lavoriamo con PMI, imprese di servizi e studi professionali"
+        />
+
+        {/* Final Dark CTA Band */}
+        <ContactCtaBand />
+      </div>
     </main>
   );
 }

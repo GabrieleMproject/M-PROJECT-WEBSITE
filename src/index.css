@@ -1,19 +1,78 @@
 @import "tailwindcss";
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  background-color: #f5f5f7;
-  color: #1d1d1f;
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-surface-canvas: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  --color-surface-blueprint: #EFF6FF;
+
+  --color-navy-950: #0B1D33;
+  --color-navy-900: #0F2744;
+  --color-navy-800: #16375A;
+  --color-navy-700: #1E4976;
+  --color-navy-600: #24558A;
+
+  --color-tech-600: #2563EB;
+  --color-sky-600: #0284C7;
+  --color-sky-400: #38BDF8;
+
+  --color-ink-900: #0F172A;
+  --color-ink-600: #475569;
+  --color-ink-500: #64748B;
+
+  --color-wa-600: #16A34A;
+  --color-wa-700: #15803D;
+
+  --animate-fade-in-up: fade-in-up 0.35s ease-out forwards;
 }
 
-@theme {
-  --animate-fade-in-up: fade-in-up 0.5s ease-out forwards;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+.bg-swiss-grid {
+  background-color: #F8FAFC;
+  background-image:
+    linear-gradient(to right, rgba(22, 55, 90, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 55, 90, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-navy-grid {
+  background-color: #0B1D33;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 @keyframes fade-in-up {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(14px);
   }
   100% {
     opacity: 1;
@@ -34,41 +93,41 @@ body {
 .condofast-icon {
   display: inline-block;
   vertical-align: middle;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .condofast-logo-container:hover .condofast-icon,
 .group:hover .condofast-icon {
-  transform: scale(1.08) translateY(-2px);
+  transform: scale(1.06) translateY(-2px);
 }
 
-/* Effetto di elevazione 3D isometrico all'hover */
-.tower-left, .tower-center, .tower-right {
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+.tower-left,
+.tower-center,
+.tower-right {
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .condofast-logo-container:hover .tower-left,
 .group:hover .tower-left {
-  transform: translateY(-3px) translateX(-1px);
+  transform: translateY(-2.5px) translateX(-1px);
 }
 
 .condofast-logo-container:hover .tower-center,
 .group:hover .tower-center {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
 }
 
 .condofast-logo-container:hover .tower-right,
 .group:hover .tower-right {
-  transform: translateY(-4.5px) translateX(1.5px);
+  transform: translateY(-3.5px) translateX(1px);
 }
 
 .condofast-logo-container:hover .smart-flow-line,
 .group:hover .smart-flow-line {
-  filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.8));
+  filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.65));
   stroke-width: 5.5px;
 }
 
-/* Animazione Fogli Volanti */
 .condofast-logo-container:hover .sheet-1,
 .group:hover .sheet-1 {
   animation: fly-sheet-1 2.4s infinite ease-in-out;
@@ -85,94 +144,42 @@ body {
 }
 
 @keyframes fly-sheet-1 {
-  0% {
-    transform: translate(0, 0) rotate(0deg) scale(0);
-    opacity: 0;
-  }
-  6% {
-    transform: translate(0, 0) rotate(5deg) scale(1);
-    opacity: 1;
-  }
-  25% {
-    transform: translate(calc(var(--logo-size, 48px) * 0.2), calc(var(--logo-size, 48px) * -0.12)) rotate(20deg) scale(1.2);
-    opacity: 1;
-  }
-  50% {
-    transform: translate(calc(var(--logo-size, 48px) * 0.6), calc(var(--logo-size, 48px) * 0.05)) rotate(-15deg) scale(1.1);
-    opacity: 1;
-  }
-  75% {
-    transform: translate(calc(var(--logo-size, 48px) * 1.15), calc(var(--logo-size, 48px) * -0.1)) rotate(25deg) scale(0.95);
-    opacity: 1;
-  }
-  90% {
-    transform: translate(calc(var(--logo-size, 48px) * 1.04), calc(var(--logo-size, 48px) * -0.07)) rotate(0deg) scale(0.5);
-    opacity: 0.8;
-  }
-  100% {
-    transform: translate(calc(var(--logo-size, 48px) * 1.06), calc(var(--logo-size, 48px) * -0.07)) rotate(0deg) scale(0.2);
-    opacity: 0;
-  }
+  0% { transform: translate(0, 0) rotate(0deg) scale(0); opacity: 0; }
+  6% { transform: translate(0, 0) rotate(5deg) scale(1); opacity: 1; }
+  25% { transform: translate(calc(var(--logo-size, 48px) * 0.2), calc(var(--logo-size, 48px) * -0.12)) rotate(20deg) scale(1.2); opacity: 1; }
+  50% { transform: translate(calc(var(--logo-size, 48px) * 0.6), calc(var(--logo-size, 48px) * 0.05)) rotate(-15deg) scale(1.1); opacity: 1; }
+  75% { transform: translate(calc(var(--logo-size, 48px) * 1.15), calc(var(--logo-size, 48px) * -0.1)) rotate(25deg) scale(0.95); opacity: 1; }
+  90% { transform: translate(calc(var(--logo-size, 48px) * 1.04), calc(var(--logo-size, 48px) * -0.07)) rotate(0deg) scale(0.5); opacity: 0.8; }
+  100% { transform: translate(calc(var(--logo-size, 48px) * 1.06), calc(var(--logo-size, 48px) * -0.07)) rotate(0deg) scale(0.2); opacity: 0; }
 }
 
 @keyframes fly-sheet-2 {
-  0% {
-    transform: translate(0, 0) rotate(0deg) scale(0);
-    opacity: 0;
-  }
-  6% {
-    transform: translate(0, 0) rotate(-5deg) scale(1);
-    opacity: 1;
-  }
-  25% {
-    transform: translate(calc(var(--logo-size, 48px) * 0.22), calc(var(--logo-size, 48px) * -0.16)) rotate(-25deg) scale(1.2);
-    opacity: 1;
-  }
-  55% {
-    transform: translate(calc(var(--logo-size, 48px) * 0.75), calc(var(--logo-size, 48px) * 0.02)) rotate(20deg) scale(1.1);
-    opacity: 1;
-  }
-  80% {
-    transform: translate(calc(var(--logo-size, 48px) * 1.25), calc(var(--logo-size, 48px) * -0.08)) rotate(-10deg) scale(0.95);
-    opacity: 1;
-  }
-  92% {
-    transform: translate(calc(var(--logo-size, 48px) * 1.59), calc(var(--logo-size, 48px) * -0.04)) rotate(90deg) scale(0.5);
-    opacity: 0.8;
-  }
-  100% {
-    transform: translate(calc(var(--logo-size, 48px) * 1.62), calc(var(--logo-size, 48px) * -0.04)) rotate(90deg) scale(0.2);
-    opacity: 0;
-  }
+  0% { transform: translate(0, 0) rotate(0deg) scale(0); opacity: 0; }
+  6% { transform: translate(0, 0) rotate(-5deg) scale(1); opacity: 1; }
+  25% { transform: translate(calc(var(--logo-size, 48px) * 0.22), calc(var(--logo-size, 48px) * -0.16)) rotate(-25deg) scale(1.2); opacity: 1; }
+  55% { transform: translate(calc(var(--logo-size, 48px) * 0.75), calc(var(--logo-size, 48px) * 0.02)) rotate(20deg) scale(1.1); opacity: 1; }
+  80% { transform: translate(calc(var(--logo-size, 48px) * 1.25), calc(var(--logo-size, 48px) * -0.08)) rotate(-10deg) scale(0.95); opacity: 1; }
+  92% { transform: translate(calc(var(--logo-size, 48px) * 1.59), calc(var(--logo-size, 48px) * -0.04)) rotate(90deg) scale(0.5); opacity: 0.8; }
+  100% { transform: translate(calc(var(--logo-size, 48px) * 1.62), calc(var(--logo-size, 48px) * -0.04)) rotate(90deg) scale(0.2); opacity: 0; }
 }
 
 @keyframes fly-sheet-3 {
-  0% {
-    transform: translate(0, 0) rotate(0deg) scale(0);
-    opacity: 0;
-  }
-  6% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
-    opacity: 1;
-  }
-  25% {
-    transform: translate(calc(var(--logo-size, 48px) * 0.15), calc(var(--logo-size, 48px) * -0.08)) rotate(15deg) scale(1.2);
-    opacity: 1;
-  }
-  50% {
-    transform: translate(calc(var(--logo-size, 48px) * 0.5), calc(var(--logo-size, 48px) * 0.15)) rotate(-25deg) scale(1.1);
-    opacity: 1;
-  }
-  75% {
-    transform: translate(calc(var(--logo-size, 48px) * 1.1), calc(var(--logo-size, 48px) * 0.05)) rotate(20deg) scale(0.95);
-    opacity: 1;
-  }
-  92% {
-    transform: translate(calc(var(--logo-size, 48px) * 0.98), calc(var(--logo-size, 48px) * 0.12)) rotate(-110deg) scale(0.5);
-    opacity: 0.8;
-  }
-  100% {
-    transform: translate(calc(var(--logo-size, 48px) * 1.0), calc(var(--logo-size, 48px) * 0.12)) rotate(-110deg) scale(0.2);
-    opacity: 0;
+  0% { transform: translate(0, 0) rotate(0deg) scale(0); opacity: 0; }
+  6% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  25% { transform: translate(calc(var(--logo-size, 48px) * 0.15), calc(var(--logo-size, 48px) * -0.08)) rotate(15deg) scale(1.2); opacity: 1; }
+  50% { transform: translate(calc(var(--logo-size, 48px) * 0.5), calc(var(--logo-size, 48px) * 0.15)) rotate(-25deg) scale(1.1); opacity: 1; }
+  75% { transform: translate(calc(var(--logo-size, 48px) * 1.1), calc(var(--logo-size, 48px) * 0.05)) rotate(20deg) scale(0.95); opacity: 1; }
+  92% { transform: translate(calc(var(--logo-size, 48px) * 0.98), calc(var(--logo-size, 48px) * 0.12)) rotate(-110deg) scale(0.5); opacity: 0.8; }
+  100% { transform: translate(calc(var(--logo-size, 48px) * 1.0), calc(var(--logo-size, 48px) * 0.12)) rotate(-110deg) scale(0.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

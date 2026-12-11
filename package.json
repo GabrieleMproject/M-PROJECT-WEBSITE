@@ -1,11 +1,12 @@
 {
   "name": "mproject-website",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:client": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "keep-alive": "node scripts/keep-alive.js"

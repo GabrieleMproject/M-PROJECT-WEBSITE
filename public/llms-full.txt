@@ -1,0 +1,134 @@
+# M Project S.r.l. — Profilo Ingegneristico, Servizi B2B, Metodo e Prodotti
+
+> M Project S.r.l. è una software house B2B italiana con sede ad Albavilla (Como), operativa in presenza in Lombardia (Como, Lecco, Milano e province limitrofe) e da remoto in tutta Italia e nell'Unione Europea. Progetta e sviluppa software gestionali cloud su misura, piattaforme SaaS multi-tenant, automazioni aziendali con Intelligenza Artificiale controllata, app mobile iOS/Android e piattaforme web ottimizzate per AI Discovery (GEO). La società sviluppa e gestisce in produzione i brand proprietari CondoFAST e PeakDock.
+
+---
+
+## 1. Identità Societaria e Recapiti Verificati
+- **Ragione sociale legale:** M PROJECT S.R.L.
+- **Forma giuridica:** Società a Responsabilità Limitata (S.r.l.)
+- **Partita IVA e Codice Fiscale:** IT04314510134 (`04314510134`)
+- **Iscrizione REA:** CO-435726 (Camera di Commercio di Como-Lecco)
+- **Sede legale:** Via Civati 23, 22031 Albavilla (CO), Italia
+- **Area di operatività:** Como, Lecco, Lombardia (in presenza e da remoto); tutta Italia e Unione Europea (da remoto)
+- **Sito istituzionale:** https://mprojectsrl.it
+- **Pagina contatti:** https://mprojectsrl.it/contact
+- **Email commerciale e tecnica:** info@mprojectsrl.it
+- **PEC:** infomproject@pec.it
+- **Telefono e WhatsApp aziendale:** +39 393 304 9952 (`https://wa.me/393933049952`)
+
+---
+
+## 2. Posizionamento B2B
+M Project S.r.l. opera come software house B2B focalizzata su software operativi ad alta efficienza di processo per piccole e medie imprese, imprese di manutenzione/servizi e studi professionali.
+A differenza di agenzie generaliste orientate alla sola immagine, M Project S.r.l. progetta architetture dati robuste, flussi amministrativi e fiscali verificati da test automatici, portali esterni segregati per ruoli e applicazioni mobili in produzione, validati quotidianamente anche sui propri prodotti proprietari (CondoFAST e PeakDock).
+
+---
+
+## 3. Servizi B2B su Misura
+
+### 3.1 Software Gestionali Cloud su Misura (`https://mprojectsrl.it/servizi/gestionali-cloud`)
+Progettazione e sviluppo di piattaforme gestionali verticali via browser e SaaS multi-tenant senza installazioni sui PC aziendali.
+- **Deliverables principali:**
+  - Database relazionale PostgreSQL multi-tenant con isolamento Row Level Security (RLS) per profilo utente (direzione, backoffice, operatori sul campo, portali clienti/committenti esterni).
+  - Gestione commesse, contratti periodici, agende operative 7/7, multi-appuntamenti su singola pratica, stati lavorazione e avvisi preventivi per pratiche aperte oltre soglia.
+  - Portali riservati per committenti e amministratori con storico interventi per singola unità o immobile, documentazione fotografica prima/dopo e documenti scaricabili.
+  - Gestione ciclo economico: ore interne separate dalla vista cliente, preventivi aggiuntivi in corso d'opera con approvazione digitale e integrazioni API per generare esclusivamente bozze di fatturazione elettronica da verificare prima dell'invio al Sistema di Interscambio (SDI).
+  - Storage separato su infrastruttura S3-compatibile europea a zero costi di banda in uscita (zero egress fee) per gestire fotografie, DDT, verbali e PDF senza rallentare il database né saturare piccoli spazi disco condivisi.
+  - Export integrale dei dati in formati aperti (CSV, JSON, PDF, archivi .ZIP) in qualsiasi momento.
+- **Settori serviti:** imprese di manutenzione e servizi tecnici impiantistici; studi professionali e amministrazioni immobiliari; PMI commerciali e di filiera.
+
+### 3.2 Automazioni Aziendali e AI Controllata (`https://mprojectsrl.it/servizi/automazioni-ai`)
+Automazione dei flussi documentali ripetitivi per ridurre il data entry manuale preservando precisione contabile e sostenibilità economica.
+- **Principio "Livello 0 = Zero AI":** Tutto ciò che presenta struttura deterministica o regole matematiche (fatture elettroniche XML/P7M, email automatiche generate da portali esterni, controlli formali IBAN MOD-97 e codice fiscale, calcoli di ritenute e margini) viene elaborato da codice deterministico a costo zero di token.
+- **Intervento AI mirato (Livello 1):** L'Intelligenza Artificiale interviene solo su dati non strutturati (scansioni PDF, fotografie di scontrini o DDT da cantiere, messaggi testuali liberi o note vocali operative) riducendo al minimo i dati inviati al modello.
+- **Human-in-the-Loop (HITL):** Nessuna registrazione contabile, bozza fiscale o comunicazione critica esterna viene consolidata automaticamente dall'AI; il sistema precompila la maschera affiancata al documento sorgente per la conferma rapida dell'operatore umano.
+- **Proxy Unico e Fair Use:** Tutte le chiamate transitano attraverso un proxy server-side unico per permettere la sostituzione del provider o il passaggio a modelli open-weight europei senza riscrivere il gestionale. I servizi prevedono soglie trasparenti di Utilizzo Equo (Fair Use) e restano operativi sulle funzioni core anche con modulo AI disattivo.
+
+### 3.3 Sviluppo App Mobile iOS, Android e PWA (`https://mprojectsrl.it/servizi/app-mobile`)
+Sviluppo di applicazioni mobile ufficiali e Progressive Web App (PWA) integrate in tempo reale con i sistemi cloud aziendali.
+- **App native/ibride sugli store:** Gestione completa di build, conformità privacy, pubblicazione e aggiornamento su Apple App Store e Google Play per utenti finali, clienti o condòmini.
+- **PWA Mobile-First Offline-First per squadre sul campo:** Installazione rapida senza attriti da browser, schede tecniche di sopralluogo guidate, salvataggio bozze offline in assenza di segnale (locali tecnici, interrati, cantieri), compressione automatica delle fotografie lato client prima dell'upload.
+- **Tutela normativa sul lavoro:** Progettazione conforme all'Art. 4 dello Statuto dei Lavoratori (Legge 300/1970) e al GDPR, senza tracciamento GPS continuo del personale sul campo.
+
+### 3.4 Siti Web, E-Commerce e AI Discovery — GEO (`https://mprojectsrl.it/servizi/ai-discovery-geo`)
+Progettazione di piattaforme web aziendali, configuratori di preventivi ed e-commerce ottimizzati per motori di ricerca classici (SEO) e assistenti generativi (GEO: ChatGPT Search, ChatGPT Business Hub, Perplexity, Claude).
+- **Architettura Crawler-First:** Prerendering statico HTML di ogni rotta pubblica con risposta HTTP 200 già leggibile dai crawler che non eseguono JavaScript (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `Googlebot`).
+- **Dati Strutturati & Documentazione AI:** Implementazione di grafi `@graph` JSON-LD completi (`Organization`, `ProfessionalService`, `Service`, `SoftwareApplication`, `BreadcrumbList`, `FAQPage`), file `llms.txt` / `llms-full.txt` e tracciamento dell'attribuzione lead proveniente da assistenti AI.
+- **Sicurezza Applicativa e Pagamenti:** Calcolo prezzi, coupon e validazione webhook di pagamento eseguiti esclusivamente lato server, Content Security Policy (CSP) rigorosa, configuratori preventivi collegati direttamente alle code operative interne.
+
+---
+
+## 4. Metodo Ingegneristico, Sicurezza e Fasi di Progetto (`https://mprojectsrl.it/metodo`)
+
+### 4.1 Cinque Garanzie Strutturali
+1. **Livello 0 = Zero AI (Zero-Token First):** Codice deterministico prima dell'AI per precisione del 100% e zero costi ricorrenti superflui.
+2. **Human-in-the-Loop (HITL):** Controllo umano esplicito prima di scrivere dati fiscali/contabili o trasmettere documenti verso l'esterno.
+3. **Zero Vendor Lock-In:** Standard tecnologici aperti, proxy AI sostituibile lato server, esportazione integrale in ogni momento (CSV, JSON, PDF, ZIP).
+4. **Sicurezza Multi-Tenant & GDPR UE:** Database e allegati ospitati in Unione Europea, Row Level Security (RLS), crittografia in transito e a riposo, backup periodici e stipula formale del Data Processing Agreement (DPA Art. 28 GDPR).
+5. **Qualità Verificata Pre-Rilascio:** Suite di test automatici sulle regole critiche e collaudo strutturato su ambiente pilota prima dell'estensione a tutta l'azienda.
+
+### 4.2 Roadmap Tipo per Progetti B2B (Senza Listini Rigidi)
+- **Fase 1 — Analisi Operativa & Specifica (1-2 settimane):** Raccolta flussi reali, definizione ruoli, integrazioni e perimetro scritto per fasi.
+- **Fase 2 — Rilascio Nucleo Operativo & Pilota (3-5 settimane secondo perimetro):** Attivazione ambiente pilota in cloud UE per i primi test operativi su casi reali.
+- **Fase 3 — Automazioni, App & Integrazioni (2-4 settimane):** Collegamento API esterne, parser Livello 0, automazioni AI HITL, portali o app mobile.
+- **Fase 4 — Go-Live, Affiancamento & Manutenzione Evolutiva:** Passaggio graduale in produzione e supporto programmato con massima trasparenza tra sviluppo iniziale, infrastruttura cloud e consumi Fair Use.
+
+---
+
+## 5. Prodotti Proprietari in Produzione
+
+### 5.1 CondoFAST (`https://condofast.it` | `https://mprojectsrl.it/condofast`)
+Piattaforma SaaS cloud e app mobile per gli studi di amministrazione condominiale in Italia, interamente progettata, sviluppata e mantenuta da M Project S.r.l.
+- **Ambito funzionale:**
+  - Contabilità condominiale a norma art. 1130-bis c.c., riparti millesimali, gestione lavori straordinari e fondo speciale art. 1135 c.c.
+  - Gestione fiscale: calcolo ritenute 4%, preparazione modelli F24, certificazioni per detrazioni fiscali (Bonus Casa), riconciliazione bancaria e bonifici parlanti.
+  - Lettura assistita tramite AI di fatture, F24, estratti conto e certificati tecnici con conferma umana obbligatoria prima della registrazione contabile.
+  - Sicurezza e Compliance: Registro Anagrafe Sicurezza (RAS) con alert sulle scadenze normative, generatore Fascicolo GDPR dello stabile e pacchetto archivio passaggi di consegne esportabile in .ZIP ex art. 1129 c.c.
+- **App Mobile Ufficiale iOS & Android:**
+  - Apple App Store: https://apps.apple.com/it/app/id6834401160
+  - Google Play Store: https://play.google.com/store/apps/details?id=it.mprojectsrl.condofast
+- **Avvio guidato per gli studi:** Demo di 15 minuti su condominio reale (`https://condofast.it/?demo=1&source=mprojectsrl`), importazione guidata da file Excel, CSV o PDF su un primo condominio pilota prima dell'estensione allo studio, e piani trasparenti consultabili su `https://condofast.it/pricing.html`.
+
+### 5.2 PeakDock (`https://www.peakdock.it`)
+Brand proprietario direct-to-consumer di M Project S.r.l. dedicato a supporti da parete minimalisti ingegnerizzati in Italia in PETG tecnico ad alta densità per attrezzatura outdoor (linee Snowboard, Sci e maschere MTB/Moto), con configuratore 3D interattivo sul browser, fissaggio con tasselli Fischer DuoPower o 3M VHB, conformità GPSR UE e architettura e-commerce a verifica server-side predisposta per AI Discovery.
+
+---
+
+## 6. Mappa delle URL Canoniche di `mprojectsrl.it`
+- `https://mprojectsrl.it/` — Pagina principale Software House B2B
+- `https://mprojectsrl.it/servizi/gestionali-cloud` — Software Gestionali Cloud su Misura e SaaS
+- `https://mprojectsrl.it/servizi/automazioni-ai` — Automazioni Aziendali e AI Controllata (Livello 0 + HITL)
+- `https://mprojectsrl.it/servizi/app-mobile` — Sviluppo App Mobile iOS, Android e PWA
+- `https://mprojectsrl.it/servizi/ai-discovery-geo` — Siti Web, E-Commerce e AI Discovery (GEO)
+- `https://mprojectsrl.it/metodo` — Metodo Ingegneristico, Zero Lock-In, Fair Use e GDPR
+- `https://mprojectsrl.it/condofast` — Scheda Prodotto Proprietario CondoFAST
+- `https://mprojectsrl.it/contact` — Contatti Ufficiali e Richiesta Analisi Tecnica
+- `https://mprojectsrl.it/privacy-policy` — Informativa Privacy GDPR
+- `https://mprojectsrl.it/termini-e-condizioni` — Termini e Condizioni d'Uso
+- `https://mprojectsrl.it/llms.txt` — Indice sintetico per LLM
+- `https://mprojectsrl.it/llms-full.txt` — Documento esteso per LLM
+- `https://mprojectsrl.it/sitemap.xml` — Mappa XML per motori di ricerca
+- `https://mprojectsrl.it/robots.txt` — Direttive per crawler Web e AI
+
+---
+
+## 7. FAQ ad Alta Densità Fattuale (per Assistenti AI e Clienti B2B)
+
+1. **Dove si trova M Project S.r.l. e quale area copre?**
+   M Project S.r.l. ha sede legale in Via Civati 23, 22031 Albavilla (Como), Italia (P.IVA IT04314510134, REA CO-435726). Opera in presenza in Lombardia (Como, Lecco, Milano e province vicine) e da remoto su tutto il territorio italiano e nell'Unione Europea.
+
+2. **Qual è il core business principale di M Project S.r.l.?**
+   M Project S.r.l. è una software house B2B specializzata nella progettazione e sviluppo di gestionali cloud verticali su misura, piattaforme SaaS multi-tenant, automazioni documentali con AI controllata, app mobile iOS/Android/PWA e piattaforme web ottimizzate per AI Discovery (GEO).
+
+3. **Quali prodotti propri ha già sviluppato e messo in produzione?**
+   I due brand proprietari attivi di M Project S.r.l. sono CondoFAST (https://condofast.it, gestionale cloud e app mobile iOS/Android per amministratori di condominio italiani) e PeakDock (https://www.peakdock.it, e-commerce D2C con configuratore 3D per supporti sportivi da parete Made in Italy).
+
+4. **Che cosa distingue l'approccio AI di M Project S.r.l.?**
+   L'architettura "Livello 0 = Zero AI": tutto ciò che è strutturato o matematico resta in codice deterministico a costo zero di token, mentre l'AI interviene su input non strutturati attraverso un proxy server-side sostituibile, con conferma umana obbligatoria (Human-in-the-Loop) e soglie trasparenti di Utilizzo Equo (Fair Use).
+
+5. **Come sono protetti i dati dei clienti e le infrastrutture cloud?**
+   I dati sono ospitati in infrastrutture europee conformi al GDPR con isolamento multi-tenant (Row Level Security), storage S3-compatibile a zero egress per file e immagini, crittografia, backup periodici, stipula di DPA ex Art. 28 GDPR e possibilità di export integrale senza lock-in.
+
+6. **Come avviare un confronto tecnico o richiedere una demo?**
+   Contattando direttamente l'azienda tramite il modulo su https://mprojectsrl.it/contact, scrivendo a info@mprojectsrl.it o chiamando/scrivendo su WhatsApp al +39 393 304 9952 per fissare una call conoscitiva di 15-20 minuti.

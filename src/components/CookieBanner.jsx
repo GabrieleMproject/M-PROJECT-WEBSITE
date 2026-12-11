@@ -1,40 +1,57 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem('mproject_cookie_consent');
-    if (!consent) {
-      // Piccolo ritardo per l'animazione di ingresso
-      const timer = setTimeout(() => setIsVisible(true), 1000);
-      return () => clearTimeout(timer);
+    try {
+      const consent = window.localStorage.getItem('mproject_cookie_consent');
+      if (!consent) {
+        const timer = setTimeout(() => setIsVisible(true), 900);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      return undefined;
     }
+    return undefined;
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem('mproject_cookie_consent', 'true');
+    try {
+      window.localStorage.setItem('mproject_cookie_consent', 'true');
+    } catch {
+      // Storage non disponibile
+    }
     setIsVisible(false);
   };
 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:bottom-8 md:left-8 md:right-auto md:w-[450px] z-50 animate-fade-in-up">
-      <div className="bg-gray-900/95 backdrop-blur-md border border-gray-700 shadow-2xl rounded-2xl p-6 text-white">
-        <h3 className="font-semibold text-lg mb-2">Informativa sui Cookie</h3>
-        <p className="text-gray-300 text-sm leading-relaxed mb-6">
-          Utilizziamo cookie tecnici per garantirti la migliore esperienza sul nostro sito. Continuando la navigazione acconsenti al loro utilizzo. 
-          <a href="/privacy-policy" className="text-blue-400 hover:text-blue-300 ml-1 underline">Scopri di più</a>.
+    <div
+      role="dialog"
+      aria-label="Informativa sui cookie tecnici"
+      className="fixed bottom-4 inset-x-4 md:bottom-6 md:left-6 md:right-auto md:w-[420px] z-50 animate-fade-in-up"
+    >
+      <div className="bg-[#0B1D33] border border-[#24558A] shadow-xl rounded-xl p-5 text-white">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8] mb-1.5">
+          Privacy &amp; Cookie Tecnici
         </p>
-        <div className="flex gap-4">
-          <button 
-            onClick={handleAccept}
-            className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-3 px-4 rounded-xl transition-colors shadow-lg"
-          >
-            Accetta e Chiudi
-          </button>
-        </div>
+        <p className="text-slate-300 text-sm leading-relaxed mb-4">
+          Questo sito utilizza esclusivamente cookie tecnici necessari al funzionamento e alla sicurezza anti-spam.{' '}
+          <Link to="/privacy-policy" className="text-white underline hover:text-[#38BDF8]">
+            Leggi la Privacy Policy
+          </Link>
+          .
+        </p>
+        <button
+          type="button"
+          onClick={handleAccept}
+          className="w-full bg-white hover:bg-slate-100 text-[#16375A] text-sm font-semibold py-2.5 px-4 rounded-lg transition-colors"
+        >
+          Ho capito e chiudi
+        </button>
       </div>
     </div>
   );

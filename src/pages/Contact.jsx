@@ -1,34 +1,42 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
-import { Mail, Phone, MapPin, Building2 } from 'lucide-react';
+import {
+  Building2,
+  CheckCircle2,
+  ChevronRight,
+  Mail,
+  MapPin,
+  Phone,
+} from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
+import FaqAccordion from '../components/FaqAccordion';
 import { CONTACT_INFO, buildWhatsAppUrl } from '../lib/contactConfig';
 import { getAttribution } from '../lib/attribution';
+import { CONTACT_FAQS, CONTACT_SERVICES } from '../data/engineeringData';
 
-export default function Contact() {
+const HAS_RECAPTCHA = Boolean(import.meta.env.VITE_RECAPTCHA_SITE_KEY);
+
+function ContactFormInner({ executeRecaptcha, initialService }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     subject: '',
-    service: '',
+    service: initialService || '',
     message: '',
   });
-  const [status, setStatus] = useState('idle'); // idle, loading, success, error
+  const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const { executeRecaptcha } = useGoogleReCaptcha();
 
-  const services = [
-    'Software Gestionale Cloud su Misura',
-    'Automazione & Intelligenza Artificiale (AI)',
-    'CondoFAST — Demo / Informazioni',
-    'Sviluppo App Mobile iOS / Android',
-    'Realizzazione Sito Web / E-Commerce',
-    'Altro / Richiesta Generica',
-  ];
+  useEffect(() => {
+    if (initialService && CONTACT_SERVICES.includes(initialService)) {
+      setFormData((prev) => ({ ...prev, service: initialService }));
+    }
+  }, [initialService]);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e) => {
@@ -60,274 +68,382 @@ export default function Contact() {
       const contentType = response.headers.get('content-type');
       if (contentType && contentType.includes('application/json')) {
         data = await response.json();
-      } else {
-        const text = await response.text();
-        console.error('Server non-JSON response:', text);
       }
 
       if (!response.ok) {
-        throw new Error(data.error || "Si è verificato un errore sul server durante l'invio. Riprova più tardi.");
+        throw new Error(
+          data.error || "Si è verificato un errore sul server durante l'invio. Riprova più tardi."
+        );
       }
 
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', subject: '', service: '', message: '' });
     } catch (error) {
-      console.error(error);
       setStatus('error');
       setErrorMessage(error.message || 'Errore di connessione. Controlla la tua rete e riprova.');
     }
   };
 
   return (
-    <main className="flex-grow pt-32 pb-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center space-y-4 mb-14">
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-tight">
-            Mettiamoci in <span className="text-blue-600">Contatto</span>.
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 font-light max-w-2xl mx-auto leading-relaxed">
-            Hai un progetto software in mente o vuoi digitalizzare la tua azienda? Scrivici subito su WhatsApp, chiamaci o compila il modulo qui sotto.
+    <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 lg:p-10">
+      <div className="mb-6 pb-5 border-b border-slate-100">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1] mb-1">
+          MODULO RICHIESTA TECNICA
+        </p>
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+          Descrivi il progetto o il flusso da digitalizzare
+        </h2>
+      </div>
+
+      {status === 'success' ? (
+        <div className="text-center py-10 space-y-4">
+          <div className="w-14 h-14 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl flex items-center justify-center mx-auto">
+            <CheckCircle2 className="w-7 h-7" />
+          </div>
+          <h3 className="text-2xl font-bold text-[#0F172A]">Richiesta inviata correttamente</h3>
+          <p className="text-sm sm:text-base text-[#475569] max-w-md mx-auto leading-relaxed">
+            Grazie per aver contattato M Project S.r.l. Il nostro team tecnico risponderà al più presto per fissare la call conoscitiva.
           </p>
+          <button
+            type="button"
+            onClick={() => setStatus('idle')}
+            className="mt-2 inline-flex items-center justify-center bg-[#16375A] hover:bg-[#1E4976] text-white font-semibold px-6 py-3 rounded-lg transition-colors text-sm"
+          >
+            Invia un’altra richiesta
+          </button>
         </div>
-
-        <div className="grid md:grid-cols-5 gap-10 items-start">
-          {/* Info Side */}
-          <div className="md:col-span-2 space-y-6">
-            {/* Fast Contact Card */}
-            <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-3xl p-8 shadow-xl space-y-5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-blue-300 mb-1">Canale Diretto</p>
-                <h2 className="text-2xl font-bold">Risposta rapida</h2>
-                <p className="text-sm text-blue-100/85 mt-1">
-                  Preferisci un contatto immediato senza compilare il form?
-                </p>
-              </div>
-              <div className="flex flex-col gap-3">
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold px-5 py-3.5 rounded-xl transition-colors shadow-md"
-                >
-                  <WhatsAppIcon className="w-5 h-5" />
-                  <span>Scrivici su WhatsApp</span>
-                </a>
-                <a
-                  href={CONTACT_INFO.phoneHref}
-                  className="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-5 py-3.5 rounded-xl transition-colors"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>Chiama {CONTACT_INFO.phoneDisplay}</span>
-                </a>
-              </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="name" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                Nome e Azienda *
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Nome, Cognome e Ragione Sociale"
+                className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+              />
             </div>
-
-            {/* Company Info Card */}
-            <div className="bg-white/80 backdrop-blur-md border border-gray-200/80 shadow-lg rounded-3xl p-8 space-y-6">
-              <h3 className="text-xl font-bold text-gray-900">Dati Ufficiali</h3>
-              <div className="space-y-5">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Sede Legale</h4>
-                    <p className="text-gray-700 font-medium">
-                      {CONTACT_INFO.addressLine1}<br />
-                      {CONTACT_INFO.addressLine2}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Building2 className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Dati Societari</h4>
-                    <p className="text-gray-700 font-medium">P.IVA: {CONTACT_INFO.vatEu}</p>
-                    <p className="text-gray-600 text-sm">REA: {CONTACT_INFO.rea}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Recapiti Email</h4>
-                    <p className="text-gray-700 font-medium">
-                      Email:{' '}
-                      <a href={`mailto:${CONTACT_INFO.email}`} className="text-blue-600 hover:underline">
-                        {CONTACT_INFO.email}
-                      </a>
-                    </p>
-                    <p className="text-gray-600 text-sm">PEC: {CONTACT_INFO.pec}</p>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <label htmlFor="email" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                Email Aziendale *
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="nome@azienda.it"
+                className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+              />
             </div>
           </div>
 
-          {/* Form Side */}
-          <div className="md:col-span-3">
-            <div className="bg-white/85 backdrop-blur-md border border-gray-200/80 shadow-2xl rounded-3xl p-8 md:p-11 relative overflow-hidden">
-              {status === 'success' ? (
-                <div className="text-center py-14">
-                  <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <h3 className="text-3xl font-bold text-gray-900 mb-4">Messaggio inviato!</h3>
-                  <p className="text-lg text-gray-600 font-light mb-8">
-                    Grazie per averci contattato. Abbiamo ricevuto la tua richiesta e ti risponderemo al più presto.
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="phone" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                Telefono / WhatsApp (opzionale)
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="+39 333 123 4567"
+                className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+              />
+            </div>
+            <div>
+              <label htmlFor="service" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                Ambito di Interesse
+              </label>
+              <select
+                id="service"
+                name="service"
+                value={formData.service}
+                onChange={handleChange}
+                className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+              >
+                <option value="">Seleziona un ambito...</option>
+                {CONTACT_SERVICES.map((srv) => (
+                  <option key={srv} value={srv}>
+                    {srv}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="subject" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+              Oggetto
+            </label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              value={formData.subject}
+              onChange={handleChange}
+              placeholder="Es. Gestionale interventi tecnici, Automazione DDT, Demo CondoFAST"
+              className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="message" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+              Dettagli del Progetto *
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows="5"
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="Indica processo prioritario, numero indicativo di utenti/ruoli e software già in uso..."
+              className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all resize-y"
+            />
+          </div>
+
+          <div className="flex items-start gap-2.5 pt-1">
+            <input
+              id="privacy"
+              type="checkbox"
+              required
+              className="mt-1 h-4 w-4 rounded border-slate-300 text-[#16375A] focus:ring-[#2563EB]"
+            />
+            <label htmlFor="privacy" className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              Ho letto e accetto la{' '}
+              <Link to="/privacy-policy" className="text-[#16375A] font-semibold underline">
+                Privacy Policy
+              </Link>{' '}
+              e acconsento al trattamento dei dati per la gestione della mia richiesta.
+            </label>
+          </div>
+
+          {status === 'error' && (
+            <div
+              role="alert"
+              className="p-4 rounded-lg bg-red-50 border border-red-200 text-[#B91C1C] text-sm"
+            >
+              {errorMessage}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="w-full bg-[#16375A] hover:bg-[#1E4976] disabled:bg-slate-400 text-white font-semibold py-3.5 px-6 rounded-lg transition-colors text-base"
+          >
+            {status === 'loading' ? 'Invio in corso...' : 'Invia Richiesta di Analisi'}
+          </button>
+
+          {HAS_RECAPTCHA && (
+            <p className="text-[11px] text-[#64748B] text-center leading-relaxed">
+              Questo modulo è protetto da reCAPTCHA e si applicano le{' '}
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[#16375A]"
+              >
+                Norme sulla privacy
+              </a>{' '}
+              e i{' '}
+              <a
+                href="https://policies.google.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[#16375A]"
+              >
+                Termini di servizio
+              </a>{' '}
+              di Google.
+            </p>
+          )}
+        </form>
+      )}
+    </div>
+  );
+}
+
+function RecaptchaContactForm({ initialService }) {
+  const { executeRecaptcha } = useGoogleReCaptcha();
+  return <ContactFormInner executeRecaptcha={executeRecaptcha} initialService={initialService} />;
+}
+
+export default function Contact() {
+  const [searchParams] = useSearchParams();
+  const initialService = searchParams.get('servizio') || '';
+
+  return (
+    <main id="main-content" className="flex-grow pt-16 lg:pt-[72px]">
+      {/* Header */}
+      <section className="bg-swiss-grid border-b border-slate-200 py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-5">
+            <ol className="flex items-center gap-1.5 font-mono text-xs text-[#64748B]">
+              <li>
+                <Link to="/" className="hover:text-[#16375A] transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="w-3.5 h-3.5" />
+              </li>
+              <li aria-current="page" className="text-[#16375A] font-semibold">
+                Contatti
+              </li>
+            </ol>
+          </nav>
+
+          <div className="max-w-3xl space-y-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
+              ANALISI TECNICA &amp; DEMO · COMO, LOMBARDIA &amp; ITALIA
+            </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.1]">
+              Contatta M Project S.r.l.{' '}
+              <span className="text-[#16375A]">per un’analisi tecnica o una demo.</span>
+            </h1>
+            <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+              Rispondiamo direttamente alle richieste di PMI, imprese di servizi, studi professionali e amministratori di condominio. Operiamo in presenza tra Como, Lecco e Lombardia e da remoto in tutta Italia e nell’Unione Europea.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="py-14 lg:py-20 space-y-20">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Info & Direct Channels */}
+            <div className="lg:col-span-5 space-y-5">
+              {/* Direct Channels Dark Card */}
+              <div className="bg-[#0B1D33] bg-navy-grid border border-[#24558A] text-white rounded-xl p-6 sm:p-7 space-y-5">
+                <div className="space-y-1.5">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">
+                    CANALE RAPIDO
                   </p>
-                  <button
-                    onClick={() => setStatus('idle')}
-                    className="px-8 py-3 bg-blue-600 text-white font-medium rounded-full hover:bg-blue-700 transition-colors shadow-lg"
-                  >
-                    Invia un altro messaggio
-                  </button>
+                  <h2 className="text-xl font-bold">Parla subito con il team tecnico</h2>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Prima call conoscitiva gratuita di 15-20 minuti per verificare la fattibilità del progetto.
+                  </p>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {status === 'error' && (
-                    <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-100 text-sm font-medium">
-                      {errorMessage}
-                    </div>
-                  )}
 
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="name" className="text-sm font-medium text-gray-700">Nome e Cognome *</label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        required
-                        autoComplete="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
-                        placeholder="Mario Rossi"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="email" className="text-sm font-medium text-gray-700">Email *</label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        required
-                        autoComplete="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
-                        placeholder="mario@azienda.it"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="phone" className="text-sm font-medium text-gray-700">Telefono / WhatsApp (opzionale)</label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        autoComplete="tel"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
-                        placeholder="+39 333 123 4567"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="service" className="text-sm font-medium text-gray-700">Servizio di interesse</label>
-                      <select
-                        id="service"
-                        name="service"
-                        value={formData.service}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none cursor-pointer"
-                      >
-                        <option value="" disabled>Seleziona un&apos;area...</option>
-                        {services.map((srv) => (
-                          <option key={srv} value={srv}>{srv}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label htmlFor="subject" className="text-sm font-medium text-gray-700">Oggetto</label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
-                      placeholder="Richiesta informazioni o preventivo..."
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium text-gray-700">Messaggio *</label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      required
-                      rows={5}
-                      value={formData.message}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none resize-none"
-                      placeholder="Descrivi brevemente il tuo progetto, il settore o la tua richiesta..."
-                    />
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="checkbox"
-                      id="privacy"
-                      required
-                      className="mt-1 w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
-                    />
-                    <label htmlFor="privacy" className="text-sm text-gray-500 leading-relaxed cursor-pointer">
-                      Dichiaro di aver letto la{' '}
-                      <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                        Privacy Policy
-                      </a>{' '}
-                      e acconsento al trattamento dei miei dati personali per la gestione della richiesta. *
-                    </label>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={status === 'loading'}
-                    className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-blue-500/30 disabled:opacity-70 flex justify-center items-center gap-2"
+                <div className="flex flex-col gap-2.5">
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold px-5 py-3.5 rounded-lg transition-colors text-sm sm:text-base"
                   >
-                    {status === 'loading' ? (
-                      <>
-                        <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                        </svg>
-                        Invio in corso...
-                      </>
-                    ) : (
-                      'Invia Richiesta'
-                    )}
-                  </button>
-                  <p className="text-xs text-center text-gray-400 mt-4 leading-relaxed">
-                    Questo sito è protetto da reCAPTCHA e si applicano la{' '}
-                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
-                      Privacy Policy
-                    </a>{' '}
-                    e i{' '}
-                    <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
-                      Termini di Servizio
-                    </a>{' '}
-                    di Google.
-                  </p>
-                </form>
+                    <WhatsAppIcon className="w-5 h-5" />
+                    <span>Scrivici su WhatsApp</span>
+                  </a>
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="inline-flex items-center justify-center gap-2 bg-[#0F2744] hover:bg-[#16375A] border border-[#24558A] text-white font-semibold px-5 py-3 rounded-lg transition-colors text-sm"
+                  >
+                    <Phone className="w-4 h-4 text-[#38BDF8]" />
+                    <span>Chiama {CONTACT_INFO.phoneDisplay}</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Official Company Data */}
+              <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
+                  DATI SOCIETARI UFFICIALI
+                </h2>
+                <div className="space-y-3.5 text-sm text-[#475569]">
+                  <div className="flex items-start gap-3">
+                    <Building2 className="w-4 h-4 text-[#16375A] shrink-0 mt-1" />
+                    <div>
+                      <p className="font-bold text-[#0F172A]">{CONTACT_INFO.companyName}</p>
+                      <p className="font-mono text-xs text-[#64748B]">
+                        P.IVA {CONTACT_INFO.vatEu} · REA {CONTACT_INFO.rea}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-[#16375A] shrink-0 mt-1" />
+                    <div>
+                      <p className="font-semibold text-[#0F172A]">Sede Legale</p>
+                      <p>
+                        {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-4 h-4 text-[#16375A] shrink-0 mt-1" />
+                    <div>
+                      <p className="font-semibold text-[#0F172A]">Email &amp; PEC</p>
+                      <a
+                        href={`mailto:${CONTACT_INFO.email}`}
+                        className="text-[#16375A] font-semibold hover:underline block"
+                      >
+                        {CONTACT_INFO.email}
+                      </a>
+                      <span className="font-mono text-xs text-[#64748B]">
+                        PEC: {CONTACT_INFO.pec}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Pre-Call Checklist */}
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 space-y-3">
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#16375A]">
+                  COSA CONDIVIDERE PER VELOCIZZARE LA VALUTAZIONE
+                </h2>
+                <ul className="space-y-2 text-sm text-[#475569]">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Processo prioritario:</strong> dove si concentra oggi il lavoro manuale o il doppio inserimento.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Ruoli e utenti:</strong> ufficio, tecnici sul campo, committenti o clienti esterni.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Sistemi già in uso:</strong> fatturazione elettronica, export Excel/CSV o flussi email esistenti.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Right Form */}
+            <div className="lg:col-span-7">
+              {HAS_RECAPTCHA && typeof window !== 'undefined' ? (
+                <RecaptchaContactForm initialService={initialService} />
+              ) : (
+                <ContactFormInner executeRecaptcha={null} initialService={initialService} />
               )}
             </div>
           </div>
-        </div>
+        </section>
+
+        <FaqAccordion
+          items={CONTACT_FAQS}
+          eyebrow="DOMANDE SULLA CONSULENZA"
+          title="Come funziona il primo confronto tecnico"
+        />
       </div>
     </main>
   );

@@ -1,13 +1,28 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|favicon\\.|apple-touch-icon\\.png$|icon-|icons\\.svg$|demo-documento\\.pdf$).*)",
+      "source": "/((?!api/|assets/|\\.well-known/|servizi/(?:gestionali-cloud|automazioni-ai|app-mobile|ai-discovery-geo)$|metodo$|condofast$|contact$|privacy-policy$|termini-e-condizioni$|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|llms-full\\.txt$|og-image\\.png$|favicon\\.|apple-touch-icon\\.png$|icon-|icons\\.svg$|demo-documento\\.pdf$).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
       "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
       "headers": [
         {
           "key": "Content-Type",
@@ -31,10 +46,6 @@
           "value": "DENY"
         },
         {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        },
-        {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         },
@@ -48,7 +59,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self' https://*.supabase.co https://www.google.com https://www.gstatic.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google.com; frame-src https://www.google.com/recaptcha/; frame-ancestors 'none';"
+          "value": "default-src 'self' https://www.google.com https://www.gstatic.com; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://www.google.com; frame-src https://www.google.com/recaptcha/; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
         }
       ]
     }
