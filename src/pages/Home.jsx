@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
+  Building2,
   Cpu,
   FileCheck2,
   Globe,
   Layers,
   ShieldCheck,
+  ShoppingBag,
   Smartphone,
 } from 'lucide-react';
 import BrandVisual from '../components/BrandVisual';
@@ -30,113 +31,290 @@ const SERVICE_ICONS = {
   Globe,
 };
 
+const PEAKDOCK_SWATCHES = [
+  { name: 'Graphite', color: '#0F172A', active: false, border: false },
+  { name: 'Sunset Orange', color: '#EA580C', active: true, border: false },
+  { name: 'Alpine White', color: '#FFFFFF', active: false, border: true },
+  { name: 'Slate', color: '#64748B', active: false, border: false },
+  { name: 'Cobalt', color: '#1D4ED8', active: false, border: false },
+];
+
+function AppleGlyph({ className = 'w-3 h-3' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z" />
+    </svg>
+  );
+}
+
+function GooglePlayGlyph({ className = 'w-3 h-3' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.52.23-.995.61-1.33Zm11.242 11.242 2.825 2.825-11.27 6.41 8.445-9.235Zm3.822-2.174 2.185 1.243c.855.486.855 1.714 0 2.2l-2.185 1.243-3.115-3.115 3.115-3.115v1.544Zm-3.822.062-8.445-9.235 11.27 6.41-2.825 2.825Z" />
+    </svg>
+  );
+}
+
 function CondoFastVisualStage() {
   return (
     <div
       aria-hidden="true"
-      className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#F2F6FC] via-[#F9FBFE] to-[#E5EFFB] border-b border-[#E6EAF0] select-none"
+      className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#EEF4FC] via-[#F8FBFF] to-[#E2ECF9] border-b border-[#E6EAF0] select-none"
     >
-      {/* Subtle architectural diagonal sheen */}
+      {/* Subtle ambient glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(58% 68% at 80% 18%, rgba(37, 99, 235, 0.1) 0%, rgba(37, 99, 235, 0) 70%)',
+            'radial-gradient(58% 68% at 78% 18%, rgba(37, 99, 235, 0.09) 0%, rgba(37, 99, 235, 0) 70%)',
         }}
       />
 
-      {/* Minimalist Cloud Browser Frame (right overlap zone reserved cleanly for iPhone) */}
-      <div className="absolute left-4 sm:left-6 top-5 sm:top-6 right-14 sm:right-20 bottom-0 rounded-t-2xl bg-white border border-[#DCE5F2] border-b-0 shadow-[0_24px_60px_-28px_rgba(14,36,61,0.22)] transition-transform duration-500 ease-out group-hover:-translate-y-1">
-        {/* Clean browser header (all items in unobstructed left zone) */}
-        <div className="flex items-center gap-3 pl-3.5 sm:pl-5 pr-[80px] sm:pr-[104px] py-2.5 border-b border-[#EEF2F7]">
+      {/* Left/Back: Minimalist Gestionale Cloud Browser Dashboard Draft (safe right gutter for iPhone) */}
+      <div className="absolute left-3.5 sm:left-6 top-4 sm:top-6 right-14 sm:right-20 bottom-0 rounded-t-2xl bg-white border border-[#DCE5F2] border-b-0 shadow-[0_24px_60px_-28px_rgba(14,36,61,0.22)] transition-transform duration-500 ease-out group-hover:-translate-y-1 flex flex-col overflow-hidden">
+        {/* Clean browser address chrome */}
+        <div className="flex items-center gap-2.5 pl-3 sm:pl-4 pr-[84px] sm:pr-[116px] py-2 border-b border-[#EEF2F7] bg-[#FAFAFC] shrink-0">
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="w-2 h-2 rounded-full bg-slate-200" />
             <span className="w-2 h-2 rounded-full bg-slate-200" />
             <span className="w-2 h-2 rounded-full bg-slate-200" />
           </div>
-          <div className="flex items-center gap-1.5 min-w-0">
-            <CondoFastIcon size={15} />
-            <span className="text-[11px] font-semibold tracking-tight text-[#0F172A] truncate">
-              Condo<span className="text-[#2563EB]">FAST</span> Cloud
-            </span>
-          </div>
+          <span className="text-[10px] font-medium text-[#64748B] bg-white border border-[#E6EAF0] px-2.5 py-0.5 rounded-full truncate">
+            condofast.app
+          </span>
         </div>
 
-        {/* Unobstructed content area with guaranteed right safe gutter */}
-        <div className="pl-3.5 sm:pl-5 pr-[80px] sm:pr-[104px] py-3.5 sm:py-5 space-y-2.5 sm:space-y-3">
-          <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
-            <div className="rounded-xl bg-[#F8FAFD] border border-[#EAEFF6] px-2.5 sm:px-3 py-2 sm:py-2.5">
-              <p className="text-[10px] text-[#64748B]">Rendiconto</p>
-              <p className="text-[11px] sm:text-xs font-semibold text-[#0F172A] mt-0.5 whitespace-nowrap">
-                Art. 1130-bis
-              </p>
-            </div>
-            <div className="rounded-xl bg-[#F8FAFD] border border-[#EAEFF6] px-2.5 sm:px-3 py-2 sm:py-2.5">
-              <p className="text-[10px] text-[#64748B]">Fiscale &amp; RAS</p>
-              <p className="text-[11px] sm:text-xs font-semibold text-[#0F172A] mt-0.5 whitespace-nowrap">
-                F24 · GDPR
-              </p>
-            </div>
+        {/* Dashboard body: slim dark sidebar + unobstructed main workspace */}
+        <div className="flex flex-grow min-h-0">
+          <div className="hidden sm:flex w-[44px] shrink-0 bg-[#0E243D] flex-col items-center py-3 gap-2.5">
+            <CondoFastIcon size={18} />
+            <span className="w-5 h-px bg-white/15 my-0.5" />
+            <span className="w-6 h-6 rounded-lg bg-[#2563EB]/30 border border-[#60A5FA]/40 flex items-center justify-center">
+              <span className="w-2 h-2 rounded-xs bg-[#60A5FA]" />
+            </span>
+            <span className="w-6 h-6 rounded-lg bg-white/8 flex items-center justify-center">
+              <span className="w-2.5 h-0.5 rounded-full bg-white/40" />
+            </span>
+            <span className="w-6 h-6 rounded-lg bg-white/8 flex items-center justify-center">
+              <span className="w-2.5 h-0.5 rounded-full bg-white/40" />
+            </span>
+            <span className="w-6 h-6 rounded-lg bg-white/8 flex items-center justify-center">
+              <span className="w-2.5 h-0.5 rounded-full bg-white/40" />
+            </span>
           </div>
 
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#EEF2F7] px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-white">
-              <div className="flex items-center gap-2 min-w-0">
-                <FileCheck2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2563EB] shrink-0" strokeWidth={1.75} />
-                <span className="text-[11px] sm:text-xs font-medium text-[#0F172A] truncate">
-                  Bilancio e riparti
-                </span>
-              </div>
-              <span className="hidden sm:inline-flex text-[10px] font-medium text-[#16375A] bg-[#EEF3F8] px-2 py-0.5 rounded-full shrink-0">
-                Allineato
+          <div className="flex-grow min-w-0 pl-3 sm:pl-4 pr-[84px] sm:pr-[116px] py-3 sm:py-3.5 space-y-2 sm:space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] sm:text-xs font-semibold text-[#0F172A] truncate">
+                Panoramica Studio
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1 text-[9.5px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Cloud UE
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#EEF2F7] px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-white">
-              <div className="flex items-center gap-2 min-w-0">
-                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#16375A] shrink-0" strokeWidth={1.75} />
-                <span className="text-[11px] sm:text-xs font-medium text-[#0F172A] truncate">
-                  Archivio .ZIP &amp; Cloud UE
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+              <div className="rounded-xl bg-[#F8FAFD] border border-[#EAEFF6] px-2.5 py-1.5 sm:py-2">
+                <p className="text-[9px] sm:text-[10px] text-[#64748B]">Rendiconto</p>
+                <p className="text-[10px] sm:text-[11px] font-semibold text-[#0F172A] mt-0.5 whitespace-nowrap">
+                  Art. 1130-bis
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#F8FAFD] border border-[#EAEFF6] px-2.5 py-1.5 sm:py-2">
+                <p className="text-[9px] sm:text-[10px] text-[#64748B]">Fiscale &amp; RAS</p>
+                <p className="text-[10px] sm:text-[11px] font-semibold text-[#0F172A] mt-0.5 whitespace-nowrap">
+                  F24 · GDPR
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#EEF2F7] px-2.5 sm:px-3 py-1.5 sm:py-2 bg-white">
+                <div className="flex items-center gap-2 min-w-0">
+                  <FileCheck2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" strokeWidth={1.75} />
+                  <span className="text-[10px] sm:text-[11px] font-medium text-[#0F172A] truncate">
+                    Bilancio e riparti
+                  </span>
+                </div>
+                <span className="hidden sm:inline-flex text-[9.5px] font-medium text-[#16375A] bg-[#EEF3F8] px-2 py-0.5 rounded-full shrink-0">
+                  Allineato
                 </span>
               </div>
-              <span className="hidden sm:inline-flex text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">
-                Pronto
-              </span>
+
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#EEF2F7] px-2.5 sm:px-3 py-1.5 sm:py-2 bg-white">
+                <div className="flex items-center gap-2 min-w-0">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#16375A] shrink-0" strokeWidth={1.75} />
+                  <span className="text-[10px] sm:text-[11px] font-medium text-[#0F172A] truncate">
+                    Registro RAS &amp; GDPR
+                  </span>
+                </div>
+                <span className="hidden sm:inline-flex text-[9.5px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">
+                  Attivo
+                </span>
+              </div>
+
+              <div className="hidden sm:flex items-center justify-between gap-2 rounded-xl border border-[#EEF2F7] px-3 py-2 bg-white">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Building2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" strokeWidth={1.75} />
+                  <span className="text-[11px] font-medium text-[#0F172A] truncate">
+                    Archivio consegne .ZIP
+                  </span>
+                </div>
+                <span className="inline-flex text-[9.5px] font-medium text-[#16375A] bg-[#EEF3F8] px-2 py-0.5 rounded-full shrink-0">
+                  Pronto
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Overlapping Minimalist iPhone Silhouette (iOS & Android Ecosystem) */}
-      <div className="absolute right-3.5 sm:right-5 top-9 sm:top-11 bottom-[-14px] w-[108px] sm:w-[144px] rounded-[22px] sm:rounded-[24px] bg-[#0F172A] p-[4px] sm:p-[5px] shadow-[0_24px_48px_-16px_rgba(15,23,42,0.42)] transition-transform duration-500 ease-out group-hover:-translate-y-2">
-        <div className="w-full h-full rounded-[18px] sm:rounded-[19px] bg-[#FAFAFB] overflow-hidden flex flex-col">
-          {/* Notch */}
-          <div className="flex justify-center pt-1.5 pb-1">
-            <span className="w-8 sm:w-10 h-1.5 rounded-full bg-[#0F172A]/85" />
+      {/* Right/Front: Smartphone displaying LARGE CondoFAST logo + wordmark + Apple & Google Play badges */}
+      <div className="absolute right-3 sm:right-5 top-3.5 sm:top-6 bottom-2.5 sm:bottom-3 w-[114px] sm:w-[156px] rounded-[22px] sm:rounded-[26px] bg-[#0F172A] p-[4px] sm:p-[5px] shadow-[0_26px_54px_-18px_rgba(15,23,42,0.48)] transition-transform duration-500 ease-out group-hover:-translate-y-2">
+        <div className="w-full h-full rounded-[18px] sm:rounded-[21px] bg-gradient-to-b from-white via-[#F9FBFF] to-[#EEF4FC] overflow-hidden flex flex-col justify-between px-2 sm:px-3.5 pt-1.5 pb-2.5 sm:pb-4">
+          {/* Dynamic island */}
+          <div className="flex justify-center shrink-0">
+            <span className="w-9 sm:w-12 h-1.5 rounded-full bg-[#0F172A]/90" />
           </div>
 
-          <div className="px-2 sm:px-2.5 pt-1 sm:pt-1.5 pb-3 space-y-1.5 sm:space-y-2">
-            <div className="flex items-center gap-1.5">
-              <CondoFastIcon size={13} />
-              <span className="text-[9px] sm:text-[10px] font-semibold text-[#0F172A]">
-                App Mobile
+          {/* Upper half: single LARGE centered CondoFAST icon + wordmark underneath */}
+          <div className="flex flex-col items-center justify-center text-center my-auto py-0.5 sm:py-1">
+            <CondoFastIcon size={64} className="w-10 h-10 sm:w-16 sm:h-16" />
+            <span className="mt-1 sm:mt-1.5 text-[12px] sm:text-[17px] font-extrabold tracking-tight leading-none">
+              <span className="text-[#0F172A]">Condo</span>
+              <span className="text-[#2563EB]">FAST</span>
+            </span>
+          </div>
+
+          {/* Lower half: Official Apple App Store & Google Play badges (inline SVG, 0 external requests) */}
+          <div className="space-y-1 sm:space-y-1.5 shrink-0">
+            <div className="w-full rounded-lg bg-[#0F172A] text-white px-2 sm:px-2.5 py-1 sm:py-1.5 flex items-center justify-center gap-1.5">
+              <AppleGlyph className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <span className="text-[8.5px] sm:text-[11px] font-semibold leading-none whitespace-nowrap">
+                App Store
+              </span>
+            </div>
+            <div className="w-full rounded-lg bg-[#0F172A] text-white px-2 sm:px-2.5 py-1 sm:py-1.5 flex items-center justify-center gap-1.5">
+              <GooglePlayGlyph className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+              <span className="text-[8.5px] sm:text-[11px] font-semibold leading-none whitespace-nowrap">
+                Google Play
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PeakDockVisualStage() {
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#F3F4F6] via-[#F8F9FA] to-[#EBEEF2] border-b border-[#E6EAF0] select-none">
+      {/* Minimalist peakdock.it E-Commerce Storefront Overview Browser Frame */}
+      <div className="absolute inset-x-3.5 sm:inset-x-6 top-4 sm:top-6 bottom-0 rounded-t-2xl bg-white border border-[#E2E5EB] border-b-0 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.18)] transition-transform duration-500 ease-out group-hover:-translate-y-1 flex flex-col overflow-hidden">
+        {/* Clean browser address chrome */}
+        <div
+          aria-hidden="true"
+          className="px-3 sm:px-4 py-1.5 sm:py-2 border-b border-[#F1F3F6] bg-[#FAFAFB] flex items-center justify-between gap-2 shrink-0"
+        >
+          <div className="flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-slate-200" />
+            <span className="w-2 h-2 rounded-full bg-slate-200" />
+            <span className="w-2 h-2 rounded-full bg-slate-200" />
+          </div>
+          <span className="text-[10px] font-medium text-[#64748B] bg-white border border-[#E6EAF0] px-2.5 py-0.5 rounded-full">
+            peakdock.it
+          </span>
+          <span className="w-7" />
+        </div>
+
+        {/* Mini storefront header */}
+        <div
+          aria-hidden="true"
+          className="px-3 sm:px-4 py-1.5 sm:py-2 border-b border-[#F1F3F6] flex items-center justify-between gap-2 shrink-0"
+        >
+          <img
+            src={peakdockLogo}
+            alt=""
+            width={72}
+            height={15}
+            className="h-3 sm:h-3.5 w-auto"
+          />
+          <div className="hidden sm:flex items-center gap-3 text-[10px] font-medium text-[#64748B]">
+            <span className="text-[#0F172A] font-semibold">Snowboard</span>
+            <span>Sci</span>
+            <span>MTB/Moto</span>
+          </div>
+          <ShoppingBag className="w-3.5 h-3.5 text-[#0F172A] shrink-0" strokeWidth={1.75} />
+        </div>
+
+        {/* 2-Column Alpine Light Product Configurator Overview */}
+        <div className="flex-grow min-h-0 p-2.5 sm:p-4 grid grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
+          {/* Left (~56%): Real CAD-seated product photo (local WebP, 0 external requests) */}
+          <div className="col-span-6 sm:col-span-7 relative rounded-xl overflow-hidden bg-[#F1F2F4]">
+            <img
+              src={peakdockShowcase}
+              alt="Supporto da parete minimalista PeakDock per snowboard e maschera"
+              width={1200}
+              height={896}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute top-2 left-2 bg-white/90 backdrop-blur-xs text-[#0F172A] text-[8.5px] sm:text-[9.5px] font-medium px-2 py-0.5 rounded-full shadow-xs"
+            >
+              3D · Gallery
+            </span>
+          </div>
+
+          {/* Right (~44%): Minimalist configurator controls (no hardcoded prices) */}
+          <div
+            aria-hidden="true"
+            className="col-span-6 sm:col-span-5 flex flex-col justify-between min-w-0 py-0.5"
+          >
+            <div>
+              <p className="text-[11px] sm:text-[13px] font-semibold tracking-tight text-[#0F172A] leading-tight truncate">
+                PeakDock Snowboard
+              </p>
+              <p className="text-[9px] sm:text-[10px] text-[#64748B] mt-0.5 truncate">
+                Supporto da parete · PETG
+              </p>
+            </div>
+
+            {/* Color swatches row */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {PEAKDOCK_SWATCHES.map((swatch) => (
+                <span
+                  key={swatch.name}
+                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full shrink-0 ${
+                    swatch.border ? 'border border-slate-300' : ''
+                  } ${swatch.active ? 'ring-2 ring-offset-1 ring-[#0F172A]' : ''}`}
+                  style={{ backgroundColor: swatch.color }}
+                />
+              ))}
+            </div>
+
+            {/* Pack selector pills */}
+            <div className="grid grid-cols-2 gap-1">
+              <span className="rounded-lg border border-[#E6EAF0] bg-white text-[#475569] text-[8.5px] sm:text-[9.5px] font-medium py-1 text-center truncate">
+                Singolo
+              </span>
+              <span className="rounded-lg border border-[#0F172A] bg-[#F8FAFC] text-[#0F172A] text-[8.5px] sm:text-[9.5px] font-semibold py-1 text-center truncate">
+                Twin Pack
               </span>
             </div>
 
-            <div className="rounded-lg sm:rounded-xl bg-[#16375A] text-white p-2 sm:p-2.5 space-y-0.5 sm:space-y-1">
-              <p className="text-[8px] sm:text-[9px] uppercase tracking-wider text-slate-300">
-                Stabile
+            {/* Mini Graphite CTA + subtle Made in Italy line */}
+            <div className="space-y-1">
+              <div className="w-full rounded-full bg-[#0F172A] text-white text-[8.5px] sm:text-[10px] font-medium py-1.5 px-2 text-center truncate">
+                Configura su peakdock.it
+              </div>
+              <p className="hidden sm:block text-[9px] text-[#64748B] text-center truncate">
+                Made in Italy · Fischer DuoPower
               </p>
-              <p className="text-[9px] sm:text-[10px] font-semibold leading-tight">
-                Documenti e avvisi live
-              </p>
-            </div>
-
-            <div className="rounded-lg sm:rounded-xl bg-white border border-[#E6EAF0] p-1.5 sm:p-2 flex items-center gap-1.5">
-              <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" strokeWidth={2} />
-              <span className="text-[8.5px] sm:text-[9.5px] font-medium text-[#0F172A] leading-tight">
-                iOS &amp; Android
-              </span>
             </div>
           </div>
         </div>
@@ -358,21 +536,7 @@ export default function Home() {
 
               {/* PeakDock Showcase Card */}
               <article className="group bg-white/95 border border-[#E6EAF0] hover:border-[#16375A]/30 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-[0_24px_64px_-32px_rgba(22,55,90,0.2)]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4F5F7] border-b border-[#E6EAF0]">
-                  <img
-                    src={peakdockShowcase}
-                    alt="Supporto da parete minimalista PeakDock per snowboard e maschera"
-                    width={1200}
-                    height={896}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/10 to-transparent"
-                  />
-                </div>
+                <PeakDockVisualStage />
 
                 <div className="p-7 sm:p-9 flex flex-col flex-grow justify-between">
                   <div>
