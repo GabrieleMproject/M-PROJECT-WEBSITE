@@ -34,6 +34,14 @@ const BASE_ORGANIZATION = {
     { '@type': 'Country', name: 'Italy' },
     { '@type': 'Place', name: 'European Union' },
   ],
+  knowsAbout: [
+    'Software gestionali cloud su misura',
+    'Automazioni aziendali e Intelligenza Artificiale',
+    'Sviluppo app mobile iOS e Android',
+    'Siti web GDPR e AI Discovery GEO',
+    'CondoFAST',
+    'PeakDock',
+  ],
   contactPoint: [
     {
       '@type': 'ContactPoint',
