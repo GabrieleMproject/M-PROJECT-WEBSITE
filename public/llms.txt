@@ -1,32 +1,32 @@
 # M Project S.r.l.
 
-> Software house B2B italiana con sede ad Albavilla (Como), operativa in Lombardia, in tutta Italia e nell'Unione Europea. Progettiamo e sviluppiamo software gestionali cloud su misura, piattaforme SaaS, app mobile iOS/Android, siti web ad alte prestazioni e automazioni aziendali secondo il principio ingegneristico "Livello 0 = Zero AI" (logica deterministica prima, Intelligenza Artificiale mirata con controllo umano Human-in-the-Loop e Zero Vendor Lock-In). Società proprietaria dei brand in produzione CondoFAST e PeakDock.
+> Software house B2B italiana con sede ad Albavilla (Como), operativa in Lombardia, in tutta Italia e nell'Unione Europea. Progettiamo e sviluppiamo software gestionali cloud su misura, automazioni con Intelligenza Artificiale, app mobile iOS e Android e siti web ad alte prestazioni ottimizzati per Google e gli assistenti AI. Società proprietaria dei brand in produzione CondoFAST e PeakDock.
 
-## Documentazione Estesa per Assistenti AI
-- [Profilo Ingegneristico Completo (llms-full.txt)](https://mprojectsrl.it/llms-full.txt): Specifica tecnica ad alta densità fattuale con servizi, metodo Livello 0, sicurezza GDPR/DPA Art. 28, brand proprietari e FAQ.
+## Documentazione Completa per Assistenti AI
+- [Profilo Aziendale, Servizi e Brand (llms-full.txt)](https://mprojectsrl.it/llms-full.txt): Scheda completa ad alta densità fattuale con servizi B2B, settori serviti, prodotti proprietari, link legali ufficiali e FAQ.
 
 ## Pagine Istituzionali e Servizi B2B
-- [Home Istituzionale](https://mprojectsrl.it/): Panoramica posizionamento B2B, quattro aree ingegneristiche, prova in produzione e principi architetturali.
-- [Software Gestionali Cloud su Misura](https://mprojectsrl.it/servizi/gestionali-cloud): Gestionali operativi verticali, piattaforme SaaS multi-tenant, portali clienti/committenti e integrazioni API per PMI e studi professionali.
-- [Automazioni Aziendali e AI Controllata](https://mprojectsrl.it/servizi/automazioni-ai): Architettura Livello 0 = Zero AI, parser deterministici per XML ed email strutturate, OCR documenti e vocali AI con conferma umana obbligatoria (Human-in-the-Loop) e costi prevedibili.
-- [Sviluppo App Mobile iOS, Android e PWA](https://mprojectsrl.it/servizi/app-mobile): App mobile ufficiali su Apple App Store e Google Play e Progressive Web App offline-first per tecnici sul campo e clienti B2B.
-- [Siti Web, E-Commerce e AI Discovery (GEO)](https://mprojectsrl.it/servizi/ai-discovery-geo): Siti aziendali, configuratori ed e-commerce progettati per SEO e citabilità su ChatGPT Search, ChatGPT Business Hub, Perplexity e Claude.
-- [Metodo Ingegneristico](https://mprojectsrl.it/metodo): Principi Zero-Token First, proxy AI sostituibile, zero lock-in dati, cloud europeo e conformità GDPR/DPA Art. 28.
-- [CondoFAST (Scheda Prodotto)](https://mprojectsrl.it/condofast): Gestionale cloud e app mobile iOS/Android per amministratori di condominio italiani.
-- [Contatti e Analisi Tecnica](https://mprojectsrl.it/contact): Canali diretti, checklist pre-call e modulo richiesta consulenza o demo.
-- [Privacy Policy](https://mprojectsrl.it/privacy-policy): Informativa sul trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR).
+- [Home Istituzionale](https://mprojectsrl.it/): Panoramica M Project S.r.l., quattro aree di servizio, brand proprietari e domande frequenti.
+- [Software Gestionali Cloud su Misura](https://mprojectsrl.it/servizi/gestionali-cloud): Piattaforme operative verticali, SaaS B2B e portali clienti in cloud europeo conforme al GDPR per PMI e studi professionali.
+- [Automazioni Aziendali e Intelligenza Artificiale](https://mprojectsrl.it/servizi/automazioni-ai): Automazione di email operative, fatture, DDT, scontrini e rapportini vocali con controllo dell'operatore e continuità operativa.
+- [Sviluppo App Mobile iOS e Android](https://mprojectsrl.it/servizi/app-mobile): App ufficiali su Apple App Store e Google Play e Web App offline per squadre sul campo e clienti B2B.
+- [Siti Web, E-Commerce e AI Discovery (GEO)](https://mprojectsrl.it/servizi/ai-discovery-geo): Siti aziendali, configuratori ed e-commerce veloci, conformi GDPR e progettati per posizionarsi su Google, ChatGPT, Perplexity e Claude.
+- [CondoFAST — Scheda Prodotto](https://mprojectsrl.it/condofast): Gestionale cloud e app mobile iOS/Android per amministratori di condominio italiani.
+- [Contatti e Richiesta Consulenza](https://mprojectsrl.it/contact): Canali diretti e modulo per prenotare un primo confronto conoscitivo gratuito.
+- [Privacy Policy](https://mprojectsrl.it/privacy-policy): Informativa sul trattamento dei dati personali ai sensi del GDPR (Regolamento UE 2016/679) e hub link privacy dei prodotti del gruppo.
 - [Termini e Condizioni](https://mprojectsrl.it/termini-e-condizioni): Condizioni generali d'uso del sito istituzionale e tutela della proprietà intellettuale.
+- [Cookie Policy](https://mprojectsrl.it/cookie-policy): Informativa estesa sui cookie tecnici essenziali, assenza di tracciamento pubblicitario di terze parti e gestione preferenze.
 
 ## Brand Proprietari in Produzione
-- **CondoFAST** (https://condofast.it): Gestionale cloud SaaS e app mobile ufficiale su [Apple App Store](https://apps.apple.com/it/app/id6834401160) e [Google Play](https://play.google.com/store/apps/details?id=it.mprojectsrl.condofast) per studi di amministrazione condominiale in Italia (contabilità art. 1130-bis c.c., art. 1135 c.c., F24 ritenute 4%, Bonus Casa, riconciliazione bancaria, Registro Anagrafe Sicurezza RAS, Fascicolo GDPR e archivio passaggi di consegne .ZIP).
-- **PeakDock** (https://www.peakdock.it): Brand e-commerce direct-to-consumer di supporti da parete minimalisti ingegnerizzati in Italia in PETG ad alta densità per snowboard, sci e maschere MTB/Moto, con configuratore 3D interattivo e fissaggio Fischer DuoPower o 3M VHB.
+- **CondoFAST** (https://condofast.it): Gestionale cloud SaaS e app mobile ufficiale su [Apple App Store](https://apps.apple.com/it/app/id6834401160) e [Google Play](https://play.google.com/store/apps/details?id=it.mprojectsrl.condofast) per amministratori di condominio italiani (rendiconto art. 1130-bis c.c., lavori straordinari art. 1135 c.c., F24 ritenute 4%, Bonus Casa, riconciliazione bancaria, Registro Anagrafe Sicurezza RAS, Fascicolo GDPR e archivio passaggi di consegne .ZIP). Documentazione ufficiale: [Piani](https://condofast.it/pricing.html), [Privacy](https://condofast.it/privacy.html), [Termini](https://condofast.it/termini.html), [DPA](https://condofast.it/dpa.html), [Sicurezza](https://condofast.it/sicurezza.html), [AI Compliance](https://condofast.it/ai-compliance.html).
+- **PeakDock** (https://www.peakdock.it): Brand e-commerce direct-to-consumer di supporti da parete minimalisti ingegnerizzati in Italia in PETG tecnico ad alta densità per snowboard, sci e maschere MTB/Moto, con configuratore 3D interattivo e fissaggio Fischer DuoPower o 3M VHB. Documentazione ufficiale: [Privacy](https://www.peakdock.it/privacy), [Termini](https://www.peakdock.it/termini), [Recesso](https://www.peakdock.it/recesso), [Sicurezza GPSR](https://www.peakdock.it/sicurezza-gpsr).
 
 ## Dati Societari e Contatti Ufficiali
 - **Ragione sociale:** M PROJECT S.R.L.
 - **Sede legale:** Via Civati 23, 22031 Albavilla (CO), Italia
 - **Partita IVA / Codice Fiscale:** IT04314510134 (04314510134)
 - **REA:** CO-435726
-- **Area operativa:** Como, Lecco, Lombardia (in presenza e da remoto), tutta Italia e Unione Europea (da remoto)
+- **Area operativa:** Como, Lecco, Monza, Milano, Lombardia (in presenza e da remoto), tutta Italia e Unione Europea (da remoto)
 - **Email:** info@mprojectsrl.it
 - **PEC:** infomproject@pec.it
 - **Telefono e WhatsApp:** +39 393 304 9952 (https://wa.me/393933049952)

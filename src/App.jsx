@@ -9,11 +9,11 @@ import FloatingWhatsApp from './components/FloatingWhatsApp';
 import RouteMetaSync from './components/RouteMetaSync';
 import Home from './pages/Home';
 import ServizioDetail from './pages/ServizioDetail';
-import Metodo from './pages/Metodo';
 import CondoFast from './pages/CondoFast';
 import Contact from './pages/Contact';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
+import CookiePolicy from './pages/CookiePolicy';
 import { captureAttribution } from './lib/attribution';
 
 function AppShell() {
@@ -25,7 +25,7 @@ function AppShell() {
     <>
       <ScrollToTop />
       <RouteMetaSync />
-      <div className="min-h-screen flex flex-col font-sans bg-[#F8FAFC] text-[#0F172A] selection:bg-blue-200 overflow-x-clip">
+      <div className="min-h-screen flex flex-col font-sans bg-[#FAFAFB] text-[#0F172A] selection:bg-[#16375A]/15 selection:text-[#16375A] overflow-x-clip">
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -42,11 +42,11 @@ function AppShell() {
             path="/servizi/ai-discovery-geo"
             element={<ServizioDetail slug="ai-discovery-geo" />}
           />
-          <Route path="/metodo" element={<Metodo />} />
           <Route path="/condofast" element={<CondoFast />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/termini-e-condizioni" element={<TermsAndConditions />} />
+          <Route path="/cookie-policy" element={<CookiePolicy />} />
           <Route path="*" element={<Home />} />
         </Routes>
         <Footer />

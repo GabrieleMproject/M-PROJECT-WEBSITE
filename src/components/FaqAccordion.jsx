@@ -2,33 +2,39 @@ import React from 'react';
 import { Plus } from 'lucide-react';
 
 export default function FaqAccordion({
-  items,
+  items = [],
   id = 'faq',
-  eyebrow = 'DOMANDE FREQUENTI',
-  title = 'Risposte chiare su metodo, tempi e garanzie',
+  eyebrow = 'Domande frequenti',
+  title = 'Risposte essenziali',
 }) {
+  if (!items || items.length === 0) return null;
+
   return (
-    <section id={id} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
-      <div className="mb-8 space-y-2">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
-          {eyebrow}
-        </p>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">{title}</h2>
+    <section id={id} className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 scroll-mt-28">
+      <div className="mb-10 sm:mb-12 space-y-2.5">
+        {eyebrow && (
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#16375A]/75">
+            {eyebrow}
+          </p>
+        )}
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] text-[#0F172A] leading-tight">
+          {title}
+        </h2>
       </div>
 
-      <div className="space-y-3">
+      <div className="divide-y divide-[#E6EAF0] border-y border-[#E6EAF0]">
         {items.map((item) => (
-          <details
-            key={item.q}
-            className="group bg-white border border-slate-200 hover:border-slate-300 rounded-xl transition-colors"
-          >
-            <summary className="min-h-[56px] px-5 py-4 cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-[#0F172A] text-base select-none">
+          <details key={item.q} className="group">
+            <summary className="py-6 cursor-pointer list-none flex items-center justify-between gap-6 text-left font-medium text-[#0F172A] text-base sm:text-lg leading-snug select-none transition-colors hover:text-[#16375A]">
               <span>{item.q}</span>
-              <span className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 text-[#16375A] flex items-center justify-center shrink-0 transition-transform duration-200 group-open:rotate-45 group-open:bg-[#16375A] group-open:text-white group-open:border-[#16375A]">
-                <Plus className="w-4 h-4" strokeWidth={2} />
+              <span
+                aria-hidden="true"
+                className="w-8 h-8 rounded-full border border-[#DCE4EE] bg-white text-[#16375A] flex items-center justify-center shrink-0 transition-all duration-200 group-open:rotate-45 group-open:bg-[#16375A] group-open:text-white group-open:border-[#16375A]"
+              >
+                <Plus className="w-4 h-4" strokeWidth={1.75} />
               </span>
             </summary>
-            <div className="px-5 pb-5 pt-1 text-sm sm:text-base text-[#475569] leading-relaxed border-t border-slate-100">
+            <div className="pb-6 pr-10 text-sm sm:text-base text-[#475569] leading-[1.72]">
               {item.a}
             </div>
           </details>

@@ -9,11 +9,13 @@ import {
   MapPin,
   Phone,
 } from 'lucide-react';
+import BrandVisual from '../components/BrandVisual';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import FaqAccordion from '../components/FaqAccordion';
 import { CONTACT_INFO, buildWhatsAppUrl } from '../lib/contactConfig';
 import { getAttribution } from '../lib/attribution';
-import { CONTACT_FAQS, CONTACT_SERVICES } from '../data/engineeringData';
+import { PRODUCT_LEGAL_LINKS } from '../lib/legalLinks';
+import { CONTACT_FAQS, CONTACT_SERVICES } from '../data/siteContent';
 
 const HAS_RECAPTCHA = Boolean(import.meta.env.VITE_RECAPTCHA_SITE_KEY);
 
@@ -84,30 +86,33 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
     }
   };
 
+  const fieldClass =
+    'w-full px-4 py-3 rounded-xl border border-[#DCE4EE] bg-[#FAFAFB] focus:bg-white text-[#0F172A] text-sm placeholder:text-slate-400 focus:border-[#16375A] focus:ring-2 focus:ring-[#16375A]/15 outline-none transition-all';
+
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 lg:p-10">
-      <div className="mb-6 pb-5 border-b border-slate-100">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1] mb-1">
-          MODULO RICHIESTA TECNICA
+    <div className="bg-white border border-[#E6EAF0] rounded-3xl p-7 sm:p-10 shadow-[0_20px_60px_-34px_rgba(22,55,90,0.14)]">
+      <div className="mb-7 pb-6 border-b border-[#E6EAF0] space-y-1.5">
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#16375A]/75">
+          Scrivici
         </p>
-        <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
-          Descrivi il progetto o il flusso da digitalizzare
+        <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#0F172A]">
+          Raccontaci il tuo progetto
         </h2>
       </div>
 
       {status === 'success' ? (
-        <div className="text-center py-10 space-y-4">
-          <div className="w-14 h-14 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl flex items-center justify-center mx-auto">
-            <CheckCircle2 className="w-7 h-7" />
+        <div className="text-center py-12 space-y-4">
+          <div className="w-14 h-14 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
+            <CheckCircle2 className="w-7 h-7" strokeWidth={1.75} />
           </div>
-          <h3 className="text-2xl font-bold text-[#0F172A]">Richiesta inviata correttamente</h3>
+          <h3 className="text-2xl font-semibold text-[#0F172A]">Richiesta inviata</h3>
           <p className="text-sm sm:text-base text-[#475569] max-w-md mx-auto leading-relaxed">
-            Grazie per aver contattato M Project S.r.l. Il nostro team tecnico risponderà al più presto per fissare la call conoscitiva.
+            Grazie per aver contattato M Project S.r.l. Ti ricontatteremo al più presto per fissare il primo confronto conoscitivo.
           </p>
           <button
             type="button"
             onClick={() => setStatus('idle')}
-            className="mt-2 inline-flex items-center justify-center bg-[#16375A] hover:bg-[#1E4976] text-white font-semibold px-6 py-3 rounded-lg transition-colors text-sm"
+            className="mt-2 inline-flex items-center justify-center bg-[#16375A] hover:bg-[#112C4A] text-white font-medium px-6 py-3 rounded-full transition-colors text-sm cursor-pointer"
           >
             Invia un’altra richiesta
           </button>
@@ -116,7 +121,7 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="name" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+              <label htmlFor="name" className="block text-sm font-medium text-[#0F172A] mb-1.5">
                 Nome e Azienda *
               </label>
               <input
@@ -127,11 +132,11 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Nome, Cognome e Ragione Sociale"
-                className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+                className={fieldClass}
               />
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-[#0F172A] mb-1.5">
                 Email Aziendale *
               </label>
               <input
@@ -142,14 +147,14 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="nome@azienda.it"
-                className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+                className={fieldClass}
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="phone" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+              <label htmlFor="phone" className="block text-sm font-medium text-[#0F172A] mb-1.5">
                 Telefono / WhatsApp (opzionale)
               </label>
               <input
@@ -159,11 +164,11 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="+39 333 123 4567"
-                className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+                className={fieldClass}
               />
             </div>
             <div>
-              <label htmlFor="service" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+              <label htmlFor="service" className="block text-sm font-medium text-[#0F172A] mb-1.5">
                 Ambito di Interesse
               </label>
               <select
@@ -171,7 +176,7 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
                 name="service"
                 value={formData.service}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+                className={fieldClass}
               >
                 <option value="">Seleziona un ambito...</option>
                 {CONTACT_SERVICES.map((srv) => (
@@ -184,7 +189,7 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
           </div>
 
           <div>
-            <label htmlFor="subject" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+            <label htmlFor="subject" className="block text-sm font-medium text-[#0F172A] mb-1.5">
               Oggetto
             </label>
             <input
@@ -193,13 +198,13 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
               name="subject"
               value={formData.subject}
               onChange={handleChange}
-              placeholder="Es. Gestionale interventi tecnici, Automazione DDT, Demo CondoFAST"
-              className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all"
+              placeholder="Es. Gestionale cloud, automazione documenti, app mobile, demo CondoFAST"
+              className={fieldClass}
             />
           </div>
 
           <div>
-            <label htmlFor="message" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+            <label htmlFor="message" className="block text-sm font-medium text-[#0F172A] mb-1.5">
               Dettagli del Progetto *
             </label>
             <textarea
@@ -209,8 +214,8 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
               rows="5"
               value={formData.message}
               onChange={handleChange}
-              placeholder="Indica processo prioritario, numero indicativo di utenti/ruoli e software già in uso..."
-              className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-[#0F172A] text-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition-all resize-y"
+              placeholder="Raccontaci brevemente obiettivi, team coinvolto ed eventuali strumenti già in uso..."
+              className={`${fieldClass} resize-y`}
             />
           </div>
 
@@ -219,11 +224,14 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
               id="privacy"
               type="checkbox"
               required
-              className="mt-1 h-4 w-4 rounded border-slate-300 text-[#16375A] focus:ring-[#2563EB]"
+              className="mt-1 h-4 w-4 rounded border-slate-300 text-[#16375A] focus:ring-[#16375A]"
             />
             <label htmlFor="privacy" className="text-xs sm:text-sm text-[#475569] leading-relaxed">
               Ho letto e accetto la{' '}
-              <Link to="/privacy-policy" className="text-[#16375A] font-semibold underline">
+              <Link
+                to={PRODUCT_LEGAL_LINKS.mproject.privacy}
+                className="text-[#16375A] font-medium underline underline-offset-2"
+              >
                 Privacy Policy
               </Link>{' '}
               e acconsento al trattamento dei dati per la gestione della mia richiesta.
@@ -233,7 +241,7 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
           {status === 'error' && (
             <div
               role="alert"
-              className="p-4 rounded-lg bg-red-50 border border-red-200 text-[#B91C1C] text-sm"
+              className="p-4 rounded-xl bg-red-50 border border-red-200 text-[#B91C1C] text-sm"
             >
               {errorMessage}
             </div>
@@ -242,9 +250,9 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="w-full bg-[#16375A] hover:bg-[#1E4976] disabled:bg-slate-400 text-white font-semibold py-3.5 px-6 rounded-lg transition-colors text-base"
+            className="w-full bg-[#16375A] hover:bg-[#112C4A] disabled:bg-slate-400 text-white font-medium py-3.5 px-6 rounded-full transition-colors text-base cursor-pointer"
           >
-            {status === 'loading' ? 'Invio in corso...' : 'Invia Richiesta di Analisi'}
+            {status === 'loading' ? 'Invio in corso...' : 'Invia Richiesta'}
           </button>
 
           {HAS_RECAPTCHA && (
@@ -286,145 +294,125 @@ export default function Contact() {
   const initialService = searchParams.get('servizio') || '';
 
   return (
-    <main id="main-content" className="flex-grow pt-16 lg:pt-[72px]">
-      {/* Header */}
-      <section className="bg-swiss-grid border-b border-slate-200 py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex items-center gap-1.5 font-mono text-xs text-[#64748B]">
+    <main id="main-content" className="flex-grow pt-16 lg:pt-[76px]">
+      {/* Minimalist Header */}
+      <section className="relative overflow-hidden surface-hero-glow border-b border-[#E6EAF0] py-16 sm:py-20 lg:py-24">
+        <BrandVisual
+          variant="backdrop"
+          className="absolute inset-0 w-full h-full opacity-80"
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-7">
+            <ol className="flex items-center gap-1.5 text-xs text-[#64748B]">
               <li>
                 <Link to="/" className="hover:text-[#16375A] transition-colors">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
               </li>
-              <li aria-current="page" className="text-[#16375A] font-semibold">
+              <li aria-current="page" className="text-[#16375A] font-medium">
                 Contatti
               </li>
             </ol>
           </nav>
 
           <div className="max-w-3xl space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
-              ANALISI TECNICA &amp; DEMO · COMO, LOMBARDIA &amp; ITALIA
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#16375A]/75">
+              Contatti · Como, Lombardia, Italia &amp; UE
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.1]">
-              Contatta M Project S.r.l.{' '}
-              <span className="text-[#16375A]">per un’analisi tecnica o una demo.</span>
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] text-[#0F172A] leading-[1.08] text-balance">
+              Parliamo del tuo progetto{' '}
+              <span className="text-[#16375A]">o di una demo dedicata.</span>
             </h1>
-            <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-              Rispondiamo direttamente alle richieste di PMI, imprese di servizi, studi professionali e amministratori di condominio. Operiamo in presenza tra Como, Lecco e Lombardia e da remoto in tutta Italia e nell’Unione Europea.
+            <p className="text-base sm:text-lg text-[#475569] leading-[1.7]">
+              Rispondiamo direttamente a PMI, imprese di servizi, studi professionali e amministratori di condominio. Operiamo in presenza tra Como, Lecco e Lombardia e da remoto in tutta Italia e nell’Unione Europea.
             </p>
           </div>
         </div>
       </section>
 
-      <div className="py-14 lg:py-20 space-y-20">
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Info & Direct Channels */}
-            <div className="lg:col-span-5 space-y-5">
-              {/* Direct Channels Dark Card */}
-              <div className="bg-[#0B1D33] bg-navy-grid border border-[#24558A] text-white rounded-xl p-6 sm:p-7 space-y-5">
-                <div className="space-y-1.5">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">
-                    CANALE RAPIDO
+      <div className="py-16 lg:py-24 space-y-24">
+        <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Direct Channels & Company Details */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="relative overflow-hidden surface-dark-brand text-white rounded-3xl p-7 sm:p-8 space-y-6">
+                <BrandVisual
+                  variant="watermark"
+                  className="absolute -right-16 -bottom-16 w-[320px] h-auto opacity-55"
+                />
+                <div className="relative z-10 space-y-2">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-300">
+                    Canale diretto
                   </p>
-                  <h2 className="text-xl font-bold">Parla subito con il team tecnico</h2>
+                  <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em]">
+                    Un primo confronto senza impegno
+                  </h2>
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    Prima call conoscitiva gratuita di 15-20 minuti per verificare la fattibilità del progetto.
+                    Call conoscitiva gratuita di 15-20 minuti per inquadrare priorità, tempi e fattibilità.
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-2.5">
+                <div className="relative z-10 flex flex-col gap-3">
                   <a
                     href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold px-5 py-3.5 rounded-lg transition-colors text-sm sm:text-base"
+                    className="inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-medium px-6 py-3.5 rounded-full transition-colors text-sm sm:text-base"
                   >
-                    <WhatsAppIcon className="w-5 h-5" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     <span>Scrivici su WhatsApp</span>
                   </a>
                   <a
                     href={CONTACT_INFO.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 bg-[#0F2744] hover:bg-[#16375A] border border-[#24558A] text-white font-semibold px-5 py-3 rounded-lg transition-colors text-sm"
+                    className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-medium px-6 py-3.5 rounded-full transition-colors text-sm"
                   >
-                    <Phone className="w-4 h-4 text-[#38BDF8]" />
-                    <span>Chiama {CONTACT_INFO.phoneDisplay}</span>
+                    <Phone className="w-4 h-4 text-slate-300" strokeWidth={1.75} />
+                    <span>{CONTACT_INFO.phoneDisplay}</span>
                   </a>
                 </div>
               </div>
 
-              {/* Official Company Data */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
-                  DATI SOCIETARI UFFICIALI
+              <div className="bg-white border border-[#E6EAF0] rounded-3xl p-7 space-y-5">
+                <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#16375A]/75">
+                  Dati societari ufficiali
                 </h2>
-                <div className="space-y-3.5 text-sm text-[#475569]">
+                <div className="space-y-4 text-sm text-[#475569]">
                   <div className="flex items-start gap-3">
-                    <Building2 className="w-4 h-4 text-[#16375A] shrink-0 mt-1" />
+                    <Building2 className="w-4 h-4 text-[#16375A] shrink-0 mt-1" strokeWidth={1.75} />
                     <div>
-                      <p className="font-bold text-[#0F172A]">{CONTACT_INFO.companyName}</p>
-                      <p className="font-mono text-xs text-[#64748B]">
+                      <p className="font-semibold text-[#0F172A]">{CONTACT_INFO.companyName}</p>
+                      <p className="text-xs text-[#64748B] mt-0.5">
                         P.IVA {CONTACT_INFO.vatEu} · REA {CONTACT_INFO.rea}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-[#16375A] shrink-0 mt-1" />
+                    <MapPin className="w-4 h-4 text-[#16375A] shrink-0 mt-1" strokeWidth={1.75} />
                     <div>
-                      <p className="font-semibold text-[#0F172A]">Sede Legale</p>
+                      <p className="font-medium text-[#0F172A]">Sede Legale</p>
                       <p>
                         {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Mail className="w-4 h-4 text-[#16375A] shrink-0 mt-1" />
+                    <Mail className="w-4 h-4 text-[#16375A] shrink-0 mt-1" strokeWidth={1.75} />
                     <div>
-                      <p className="font-semibold text-[#0F172A]">Email &amp; PEC</p>
+                      <p className="font-medium text-[#0F172A]">Email e PEC</p>
                       <a
                         href={`mailto:${CONTACT_INFO.email}`}
-                        className="text-[#16375A] font-semibold hover:underline block"
+                        className="text-[#16375A] font-medium hover:underline block"
                       >
                         {CONTACT_INFO.email}
                       </a>
-                      <span className="font-mono text-xs text-[#64748B]">
-                        PEC: {CONTACT_INFO.pec}
-                      </span>
+                      <span className="text-xs text-[#64748B]">PEC: {CONTACT_INFO.pec}</span>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Pre-Call Checklist */}
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 space-y-3">
-                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#16375A]">
-                  COSA CONDIVIDERE PER VELOCIZZARE LA VALUTAZIONE
-                </h2>
-                <ul className="space-y-2 text-sm text-[#475569]">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Processo prioritario:</strong> dove si concentra oggi il lavoro manuale o il doppio inserimento.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Ruoli e utenti:</strong> ufficio, tecnici sul campo, committenti o clienti esterni.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Sistemi già in uso:</strong> fatturazione elettronica, export Excel/CSV o flussi email esistenti.
-                    </span>
-                  </li>
-                </ul>
               </div>
             </div>
 
@@ -441,8 +429,8 @@ export default function Contact() {
 
         <FaqAccordion
           items={CONTACT_FAQS}
-          eyebrow="DOMANDE SULLA CONSULENZA"
-          title="Come funziona il primo confronto tecnico"
+          eyebrow="Domande frequenti"
+          title="Come funziona il primo confronto"
         />
       </div>
     </main>

@@ -2,15 +2,30 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import logoNegative from '../assets/logo-negative.svg';
+import BrandVisual from './BrandVisual';
 import { CONTACT_INFO, buildWhatsAppUrl } from '../lib/contactConfig';
+import { OPEN_COOKIE_PREFS_EVENT, PRODUCT_LEGAL_LINKS } from '../lib/legalLinks';
 import { SERVICES_LIST } from '../data/servicesData';
 
 export default function Footer() {
+  const handleOpenCookiePreferences = () => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(OPEN_COOKIE_PREFS_EVENT));
+    }
+  };
+
+  const { mproject, condofast, peakdock } = PRODUCT_LEGAL_LINKS;
+
   return (
-    <footer className="bg-[#0B1D33] text-slate-300 border-t border-[#24558A] mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+    <footer className="relative overflow-hidden bg-[#0E243D] text-slate-300 border-t border-white/10 mt-auto">
+      <BrandVisual
+        variant="watermark"
+        className="absolute -right-28 -bottom-24 w-[520px] h-auto opacity-40"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-16 pb-12 lg:pt-20 lg:pb-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* Colonna 1: Brand & Dati Societari */}
+          {/* Column 1: Brand & Official Company Info */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" className="inline-block hover:opacity-90 transition-opacity">
               <img
@@ -18,30 +33,30 @@ export default function Footer() {
                 alt="M PROJECT S.R.L."
                 width={178}
                 height={36}
-                className="h-8 md:h-9 w-auto"
+                className="h-8 w-auto"
               />
             </Link>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              Software house B2B italiana specializzata in gestionali cloud su misura, automazioni AI con architettura deterministica e applicazioni mobile.
+            <p className="text-sm text-slate-300/90 leading-relaxed max-w-xs">
+              Software house italiana dedicata a gestionali cloud, automazioni AI e app mobile su misura per imprese e studi professionali.
             </p>
-            <div className="font-mono text-xs text-slate-400 space-y-1 pt-1 leading-relaxed">
-              <p className="text-slate-200 font-semibold">{CONTACT_INFO.companyName}</p>
+            <div className="text-xs text-slate-400 space-y-1.5 pt-2 leading-relaxed">
+              <p className="text-slate-200 font-medium">{CONTACT_INFO.companyName}</p>
               <p>
                 {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2}
               </p>
               <p>
-                P.IVA: {CONTACT_INFO.vatEu} · REA: {CONTACT_INFO.rea}
+                P.IVA {CONTACT_INFO.vatEu} · REA {CONTACT_INFO.rea}
               </p>
-              <p>PEC: {CONTACT_INFO.pec}</p>
+              <p>PEC {CONTACT_INFO.pec}</p>
             </div>
           </div>
 
-          {/* Colonna 2: Servizi B2B */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">
-              Servizi B2B
+          {/* Column 2: Services */}
+          <div className="lg:col-span-2 space-y-4">
+            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-slate-400">
+              Servizi
             </h2>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-3 text-sm">
               {SERVICES_LIST.map((service) => (
                 <li key={service.slug}>
                   <Link
@@ -55,51 +70,150 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Colonna 3: Ingegneria & Brand */}
-          <div className="lg:col-span-2 space-y-3.5">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">
-              Ingegneria &amp; Brand
+          {/* Column 3: Proprietary Products & Product Legal Hub */}
+          <div className="lg:col-span-3 space-y-5">
+            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-slate-400">
+              Prodotti &amp; Policy
             </h2>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/metodo" className="text-slate-300 hover:text-white transition-colors">
-                  Metodo Ingegneristico
+
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                <Link
+                  to="/condofast"
+                  className="font-medium text-white hover:text-slate-200 transition-colors"
+                >
+                  CondoFAST
                 </Link>
-              </li>
-              <li>
-                <Link to="/condofast" className="text-slate-300 hover:text-white transition-colors">
-                  CondoFAST (Scheda)
-                </Link>
-              </li>
-              <li>
                 <a
-                  href="https://condofast.it"
+                  href={condofast.site}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-0.5 text-xs text-slate-300 hover:text-white transition-colors"
                 >
                   <span>condofast.it</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+                  <ArrowUpRight className="w-3 h-3" />
                 </a>
-              </li>
-              <li>
+              </div>
+              <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-slate-400">
+                <Link to="/condofast" className="hover:text-white transition-colors">
+                  Scheda
+                </Link>
                 <a
-                  href="https://www.peakdock.it"
+                  href={condofast.privacy}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-300 hover:text-white transition-colors"
+                  className="hover:text-white transition-colors"
                 >
-                  <span>peakdock.it</span>
+                  Privacy
+                </a>
+                <a
+                  href={condofast.terms}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Termini
+                </a>
+                <a
+                  href={condofast.dpa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  DPA
+                </a>
+                <a
+                  href={condofast.security}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Sicurezza
+                </a>
+                {condofast.aiCompliance && (
+                  <a
+                    href={condofast.aiCompliance}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    AI Compliance
+                  </a>
+                )}
+                {condofast.cookiePolicy && (
+                  <a
+                    href={condofast.cookiePolicy}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    Cookie
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-2 pt-3 border-t border-white/10">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                <a
+                  href={peakdock.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-white hover:text-slate-200 transition-colors"
+                >
+                  <span>PeakDock</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
                 </a>
-              </li>
-            </ul>
+                <a
+                  href={peakdock.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-slate-300 hover:text-white transition-colors"
+                >
+                  peakdock.it
+                </a>
+              </div>
+              <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-slate-400">
+                <a
+                  href={peakdock.privacy}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Privacy
+                </a>
+                <a
+                  href={peakdock.terms}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Termini
+                </a>
+                <a
+                  href={peakdock.returns}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Recesso
+                </a>
+                <a
+                  href={peakdock.gpsr}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  GPSR
+                </a>
+              </div>
+            </div>
           </div>
 
-          {/* Colonna 4: Contatti & Legale */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">
-              Contatti &amp; Conformità
+          {/* Column 4: Contacts & M Project Legal */}
+          <div className="lg:col-span-3 space-y-4">
+            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-slate-400">
+              Contatti &amp; Legale
             </h2>
             <ul className="space-y-2.5 text-sm">
               <li>
@@ -107,7 +221,7 @@ export default function Footer() {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+                  className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
                 >
                   WhatsApp Diretto
                 </a>
@@ -128,29 +242,39 @@ export default function Footer() {
                   {CONTACT_INFO.email}
                 </a>
               </li>
-              <li className="pt-2 border-t border-[#1E3A5F] flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-400">
-                <Link to="/contact" className="hover:text-white transition-colors">
+              <li>
+                <Link to="/contact" className="text-slate-300 hover:text-white transition-colors">
                   Modulo Contatti
                 </Link>
-                <Link to="/privacy-policy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-                <Link to="/termini-e-condizioni" className="hover:text-white transition-colors">
-                  Termini
-                </Link>
-                <a href="/llms.txt" className="hover:text-white transition-colors font-mono">
-                  llms.txt
-                </a>
               </li>
             </ul>
+
+            <div className="pt-3 border-t border-white/10 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-400">
+              <Link to={mproject.privacy} className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+              <Link to={mproject.terms} className="hover:text-white transition-colors">
+                Termini e Condizioni
+              </Link>
+              <Link to={mproject.cookies} className="hover:text-white transition-colors">
+                Cookie Policy
+              </Link>
+              <button
+                type="button"
+                onClick={handleOpenCookiePreferences}
+                className="text-slate-300 hover:text-white underline underline-offset-4 cursor-pointer transition-colors"
+              >
+                Preferenze Cookie
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#1E3A5F] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} {CONTACT_INFO.companyName} Tutti i diritti riservati.</p>
-          <p className="font-mono text-[11px] text-slate-400">
-            Infrastruttura Cloud UE · GDPR Art. 28 · Zero Vendor Lock-In
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <p>
+            © {new Date().getFullYear()} {CONTACT_INFO.companyName} Tutti i diritti riservati.
           </p>
+          <p>Albavilla (CO), Italia · Infrastruttura Cloud Europea</p>
         </div>
       </div>
     </footer>

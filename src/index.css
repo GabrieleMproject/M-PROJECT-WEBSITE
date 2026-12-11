@@ -1,45 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
-  --color-surface-canvas: #F8FAFC;
+  --color-surface-canvas: #FAFAFB;
   --color-surface-card: #FFFFFF;
-  --color-surface-muted: #F1F5F9;
-  --color-surface-blueprint: #EFF6FF;
+  --color-surface-tint: #EEF3F8;
+  --color-surface-subtle: #F4F7FA;
 
-  --color-navy-950: #0B1D33;
-  --color-navy-900: #0F2744;
+  --color-navy-950: #0E243D;
+  --color-navy-900: #112C4A;
   --color-navy-800: #16375A;
   --color-navy-700: #1E4976;
-  --color-navy-600: #24558A;
-
-  --color-tech-600: #2563EB;
-  --color-sky-600: #0284C7;
-  --color-sky-400: #38BDF8;
+  --color-navy-600: #295C8F;
 
   --color-ink-900: #0F172A;
   --color-ink-600: #475569;
   --color-ink-500: #64748B;
 
+  --color-hairline: #E6EAF0;
+
   --color-wa-600: #16A34A;
   --color-wa-700: #15803D;
 
-  --animate-fade-in-up: fade-in-up 0.35s ease-out forwards;
+  --animate-fade-in-up: fade-in-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #FAFAFB;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #F8FAFC;
+    background-color: #FAFAFB;
     color: #0F172A;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   a:focus-visible,
@@ -48,31 +48,29 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #2563EB;
+    outline: 2px solid #16375A;
     outline-offset: 2px;
   }
 }
 
-.bg-swiss-grid {
-  background-color: #F8FAFC;
+.surface-hero-glow {
+  background-color: #FAFAFB;
   background-image:
-    linear-gradient(to right, rgba(22, 55, 90, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 55, 90, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
+    radial-gradient(64% 52% at 82% 18%, rgba(22, 55, 90, 0.065) 0%, rgba(22, 55, 90, 0) 70%),
+    radial-gradient(48% 42% at 12% 8%, rgba(22, 55, 90, 0.035) 0%, rgba(22, 55, 90, 0) 72%);
 }
 
-.bg-navy-grid {
-  background-color: #0B1D33;
+.surface-dark-brand {
+  background-color: #0E243D;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
+    radial-gradient(65% 85% at 88% 12%, rgba(41, 92, 143, 0.45) 0%, rgba(14, 36, 61, 0) 68%),
+    linear-gradient(135deg, #16375A 0%, #0E243D 62%, #09192C 100%);
 }
 
 @keyframes fade-in-up {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   100% {
     opacity: 1;
@@ -84,7 +82,7 @@
   visibility: hidden !important;
 }
 
-/* ─── CondoFAST Dynamic Logo & Hover Animations ─── */
+/* CondoFAST Brand Logo Hover Micro-Interactions */
 .condofast-logo-container {
   cursor: pointer;
   perspective: 1000px;
