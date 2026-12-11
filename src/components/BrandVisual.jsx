@@ -57,7 +57,6 @@ function computeScrollPose(p, isDesktop, anchorOffset, viewport) {
   const vh = viewport.h;
 
   const tHeroOut = smoothstep(0.0, 0.16, p);
-  const tShadowOut = smoothstep(0.0, 0.14, p);
   const tMid = smoothstep(0.12, 0.56, p);
   const tFaqTaper = smoothstep(0.56, 0.74, p);
   const tLower = smoothstep(0.56, 0.88, p);
@@ -100,7 +99,6 @@ function computeScrollPose(p, isDesktop, anchorOffset, viewport) {
     // Hero (1.0) -> Services/Brands (0.14) -> FAQ taper (0.065) -> 0 cleanly before Footer
     const ambientOpacity = lerp(0.14, 0.065, tFaqTaper);
     const opacity = lerp(1.0, ambientOpacity, tHeroOut) * (1 - tFadeEnd);
-    const shadowOpacity = clamp(1 - tShadowOut, 0, 1);
 
     return {
       x: driftX,
@@ -112,7 +110,6 @@ function computeScrollPose(p, isDesktop, anchorOffset, viewport) {
       rotateZ,
       scale,
       opacity,
-      shadowOpacity,
     };
   }
 
@@ -130,7 +127,6 @@ function computeScrollPose(p, isDesktop, anchorOffset, viewport) {
 
   const mobileAmbient = lerp(0.09, 0.045, tFaqTaper);
   const opacity = lerp(0.96, mobileAmbient, tHeroOut) * (1 - tFadeEnd);
-  const shadowOpacity = clamp(1 - tShadowOut, 0, 1);
 
   return {
     x: driftX,
@@ -142,24 +138,30 @@ function computeScrollPose(p, isDesktop, anchorOffset, viewport) {
     rotateZ,
     scale,
     opacity,
-    shadowOpacity,
   };
 }
 
+function computeFloorShadowOpacity(scrollY) {
+  if (scrollY >= 90) return 0;
+  const linear = clamp(1 - scrollY / 90, 0, 1);
+  const eased = linear * linear * (3 - 2 * linear);
+  return eased < 0.01 ? 0 : eased;
+}
+
 /**
- * Physically accurate neutral-grey M-shaped ground shadow projected flat onto the floor plane.
+ * Physically accurate neutral-grey upright M-shaped ground shadow projected flat onto the floor plane.
  * Lives strictly OUTSIDE .brand-3d-stage / preserve-3d so SVG blur filters NEVER flatten 3D depth in Chrome!
- * Pure achromatic charcoal/neutral grey (#1E1E20 / #2B2B2E / #38383B) — ZERO blue tint.
+ * Pure achromatic charcoal/neutral grey (#1E1E20 / #2A2A2D / #363638) — ZERO blue tint.
  */
 function GroundFloorShadow({ uid }) {
-  // Align horizontally with foreshortened rotateY(-22deg) feet (~0.925x around center x=563)
-  // and project softly forward-right along the matte floor plane from feet baseline (y=591.5 -> y=0)
+  // Upright positive-Y floor projection matching front-top-left studio key light and -22deg/10deg 3D perspective:
+  // bottom feet anchor beneath the M's feet while upright peaks recede gently backward-right on the matte floor
   const floorProjection =
-    'translate(563, 18) rotate(-2) skewX(14) scale(0.925, -0.32) translate(-563, -591.5)';
+    'translate(595, 240) rotate(-3.5) skewX(-18) scale(0.94, 0.34) translate(-563, -591.5)';
 
   return (
     <svg
-      viewBox="-140 -36 1440 320"
+      viewBox="-140 -40 1480 340"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
@@ -168,48 +170,48 @@ function GroundFloorShadow({ uid }) {
       <defs>
         {/* Multi-stage studio diffusion filters (strictly flat sibling SVG, never on preserve-3d) */}
         <filter id={`${uid}-ao-blur`} x="-25%" y="-40%" width="150%" height="220%">
-          <feGaussianBlur stdDeviation="11" />
+          <feGaussianBlur stdDeviation="10" />
         </filter>
         <filter id={`${uid}-penumbra-blur`} x="-30%" y="-45%" width="160%" height="240%">
-          <feGaussianBlur stdDeviation="24" />
+          <feGaussianBlur stdDeviation="22" />
         </filter>
         <filter id={`${uid}-ambient-blur`} x="-35%" y="-50%" width="170%" height="260%">
-          <feGaussianBlur stdDeviation="42" />
+          <feGaussianBlur stdDeviation="38" />
         </filter>
 
-        {/* Tight contact occlusion mask strongest directly beneath the 3 feet */}
-        <linearGradient id={`${uid}-ao-grad`} x1="0%" y1="0%" x2="0%" y2="100%">
+        {/* Tight contact occlusion mask strongest directly beneath the bottom feet (y=100% -> fades upward) */}
+        <linearGradient id={`${uid}-ao-grad`} x1="0%" y1="100%" x2="0%" y2="0%">
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-          <stop offset="16%" stopColor="#FFFFFF" stopOpacity="0.88" />
-          <stop offset="34%" stopColor="#FFFFFF" stopOpacity="0.16" />
-          <stop offset="52%" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="22%" stopColor="#FFFFFF" stopOpacity="0.88" />
+          <stop offset="42%" stopColor="#FFFFFF" stopOpacity="0.16" />
+          <stop offset="60%" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
         <mask id={`${uid}-ao-mask`}>
-          <rect x="-140" y="-36" width="1440" height="320" fill={`url(#${uid}-ao-grad)`} />
+          <rect x="-140" y="-40" width="1480" height="340" fill={`url(#${uid}-ao-grad)`} />
         </mask>
 
-        {/* Soft elongated cast shadow mask fading gently toward distant M peaks */}
-        <linearGradient id={`${uid}-cast-grad`} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-          <stop offset="28%" stopColor="#FFFFFF" stopOpacity="0.62" />
-          <stop offset="68%" stopColor="#FFFFFF" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        {/* Soft receding upright cast shadow mask strongest near the feet, diffusing softly toward upper peaks */}
+        <linearGradient id={`${uid}-cast-grad`} x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
+          <stop offset="32%" stopColor="#FFFFFF" stopOpacity="0.72" />
+          <stop offset="72%" stopColor="#FFFFFF" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.08" />
         </linearGradient>
         <mask id={`${uid}-cast-mask`}>
-          <rect x="-140" y="-36" width="1440" height="320" fill={`url(#${uid}-cast-grad)`} />
+          <rect x="-140" y="-40" width="1480" height="340" fill={`url(#${uid}-cast-grad)`} />
         </mask>
       </defs>
 
       {/* Layer 3: Wide ambient matte floor diffusion (neutral grey, zero blue cast) */}
-      <g mask={`url(#${uid}-cast-mask)`} opacity="0.15">
+      <g mask={`url(#${uid}-cast-mask)`} opacity="0.14">
         <g transform={floorProjection} filter={`url(#${uid}-ambient-blur)`}>
           <path d={MONOGRAM_LEFT} fill="#363638" />
           <path d={MONOGRAM_RIGHT} fill="#363638" />
         </g>
       </g>
 
-      {/* Layer 2: Softened M-shaped studio penumbra projecting from the feet onto the floor */}
-      <g mask={`url(#${uid}-cast-mask)`} opacity="0.21">
+      {/* Layer 2: Softened upright M-shaped studio penumbra receding onto the matte floor */}
+      <g mask={`url(#${uid}-cast-mask)`} opacity="0.2">
         <g transform={floorProjection} filter={`url(#${uid}-penumbra-blur)`}>
           <path d={MONOGRAM_LEFT} fill="#2A2A2D" />
           <path d={MONOGRAM_RIGHT} fill="#2A2A2D" />
@@ -373,7 +375,7 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
     measureAnchor();
 
     // Opacity & SVG floor shadow stay strictly OUTSIDE .brand-3d-stage so Chromium NEVER flattens preserve-3d
-    const applyPose = (pose) => {
+    const applyPose = (pose, shadowOpacity) => {
       assembly.style.transform =
         `translate3d(${pose.x.toFixed(2)}px, ${pose.y.toFixed(2)}px, 0px) ` +
         `rotateX(${pose.rotateX.toFixed(2)}deg) ` +
@@ -383,10 +385,9 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
       stageOpacity.style.opacity = pose.opacity.toFixed(4);
 
       if (floorShadowLayer && floorShadowPos) {
-        // Keep floor shadow anchored under the Hero feet and drift gently downward as the Hero scrolls off
         const scrollShiftY = -window.scrollY * 0.45;
         floorShadowPos.style.transform = `translate3d(${pose.startX.toFixed(2)}px, ${(pose.startY + scrollShiftY).toFixed(2)}px, 0px)`;
-        floorShadowLayer.style.opacity = pose.shadowOpacity.toFixed(4);
+        floorShadowLayer.style.opacity = shadowOpacity === 0 ? '0' : shadowOpacity.toFixed(4);
       }
     };
 
@@ -395,16 +396,17 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
         const p = getScrollProgress();
         const staticPose = computeScrollPose(0, isDesktop, anchorOffset, viewport);
         const fade = smoothstep(0.02, 0.16, p);
-        const shadowFade = smoothstep(0.0, 0.14, p);
         const faqTaper = smoothstep(0.56, 0.74, p);
         const targetAmbient = isDesktop ? lerp(0.1, 0.05, faqTaper) : lerp(0.06, 0.03, faqTaper);
-        applyPose({
-          ...staticPose,
-          opacity:
-            lerp(staticPose.opacity, targetAmbient, fade) *
-            (1 - smoothstep(0.78, 0.9, p)),
-          shadowOpacity: clamp(1 - shadowFade, 0, 1),
-        });
+        applyPose(
+          {
+            ...staticPose,
+            opacity:
+              lerp(staticPose.opacity, targetAmbient, fade) *
+              (1 - smoothstep(0.78, 0.9, p)),
+          },
+          computeFloorShadowOpacity(window.scrollY)
+        );
       };
       const handleStaticResize = () => {
         measureAnchor();
@@ -420,26 +422,33 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
     }
 
     // Pure scroll-driven damped 60fps choreography (zero mouse/pointer tilt!)
+    // Floor shadow fades cleanly to strict 0 within the first 90px of scroll
     const initialP = getScrollProgress();
     let targetP = initialP;
     let currentP = initialP;
+    let targetShadow = computeFloorShadowOpacity(window.scrollY);
+    let currentShadow = targetShadow;
     let rafId = 0;
 
     const renderPose = () => {
       const pose = computeScrollPose(currentP, isDesktop, anchorOffset, viewport);
-      applyPose(pose);
+      applyPose(pose, currentShadow);
     };
 
     renderPose();
 
     const tick = () => {
       currentP = lerp(currentP, targetP, 0.11);
+      currentShadow = lerp(currentShadow, targetShadow, 0.25);
 
-      const settled = Math.abs(currentP - targetP) < 0.00035;
-      if (settled) {
+      if (Math.abs(currentP - targetP) < 0.00035) {
         currentP = targetP;
       }
+      if (Math.abs(currentShadow - targetShadow) < 0.01 || (targetShadow === 0 && currentShadow < 0.01)) {
+        currentShadow = targetShadow;
+      }
 
+      const settled = currentP === targetP && currentShadow === targetShadow;
       renderPose();
 
       if (!settled) {
@@ -457,12 +466,15 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
 
     const handleScroll = () => {
       targetP = getScrollProgress();
+      targetShadow = computeFloorShadowOpacity(window.scrollY);
       scheduleTick();
     };
 
     const handleResize = () => {
       measureAnchor();
       targetP = getScrollProgress();
+      targetShadow = computeFloorShadowOpacity(window.scrollY);
+      currentShadow = targetShadow;
       renderPose();
     };
 
@@ -493,7 +505,7 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
           className="relative w-[258px] sm:w-[310px] lg:w-[395px] xl:w-[435px] aspect-[1126/620]"
           style={{ willChange: 'transform' }}
         >
-          <div className="absolute inset-x-0 top-[88%] h-[52%]">
+          <div className="absolute inset-x-0 top-[56%] h-[56%]">
             <GroundFloorShadow uid={`${uid}-floor`} />
           </div>
         </div>
@@ -598,7 +610,7 @@ export default function BrandVisual({ variant = 'hero', heroAnchorRef = null, cl
       className={`relative pointer-events-none select-none flex items-center justify-center ${className}`}
     >
       <div className="relative w-full max-w-[435px]">
-        <div className="absolute inset-x-0 top-[88%] h-[52%]">
+        <div className="absolute inset-x-0 top-[56%] h-[56%]">
           <GroundFloorShadow uid={`${uid}-static-floor`} />
         </div>
         <div className="brand-3d-stage relative">
