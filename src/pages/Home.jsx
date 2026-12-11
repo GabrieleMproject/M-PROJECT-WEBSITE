@@ -29,24 +29,24 @@ export default function Home() {
       <BrandVisual variant="scroll3d" heroAnchorRef={heroVisualAnchorRef} />
 
       {/* Minimalist Editorial Hero — open transparent surface letting 3D monogram float freely */}
-      <section className="relative z-10 surface-hero-glow border-b border-[#E6EAF0]/90 py-16 sm:py-24 lg:py-32">
+      <section className="relative z-10 surface-hero-glow border-b border-[#E6EAF0]/90 py-12 sm:py-16 lg:py-16 xl:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5 lg:space-y-6">
               <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#16375A]/80">
                 {HERO_CONTENT.badge}
               </p>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-[-0.038em] text-[#0F172A] leading-[1.04] text-balance">
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[60px] font-semibold tracking-[-0.038em] text-[#0F172A] leading-[1.04] text-balance">
                 {HERO_CONTENT.titleLead}{' '}
                 <span className="text-[#16375A]">{HERO_CONTENT.titleAccent}</span>
               </h1>
 
-              <p className="text-lg sm:text-[19px] text-[#475569] leading-[1.65] max-w-xl">
+              <p className="text-lg sm:text-[19px] text-[#475569] leading-[1.6] max-w-xl">
                 {HERO_CONTENT.subtitle}
               </p>
 
-              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+              <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
                 <Link
                   to="/contact"
                   className="inline-flex items-center justify-center gap-2 bg-[#16375A] hover:bg-[#112C4A] text-white font-medium text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors"
@@ -70,7 +70,7 @@ export default function Home() {
             <div
               ref={heroVisualAnchorRef}
               aria-hidden="true"
-              className="lg:col-span-5 h-[200px] sm:h-[240px] lg:h-[340px] pointer-events-none"
+              className="lg:col-span-5 h-[190px] sm:h-[230px] lg:h-[290px] xl:h-[310px] pointer-events-none"
             />
           </div>
         </div>
@@ -88,7 +88,7 @@ export default function Home() {
               return (
                 <li
                   key={label}
-                  className="py-5 sm:py-6 md:px-8 first:md:pl-0 last:md:pr-0 flex items-center gap-3"
+                  className="py-4 sm:py-5 md:px-8 first:md:pl-0 last:md:pr-0 flex items-center gap-3"
                 >
                   <span
                     aria-hidden="true"
@@ -102,7 +102,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="relative z-10 py-20 lg:py-28 space-y-24 lg:space-y-32">
+      <div className="relative z-10 pt-16 pb-20 lg:pt-20 lg:pb-28 space-y-24 lg:space-y-28">
         {/* Services 2x2 Editorial Grid */}
         <section id="servizi" className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 scroll-mt-28">
           <div className="max-w-2xl mb-12 sm:mb-14 space-y-3">

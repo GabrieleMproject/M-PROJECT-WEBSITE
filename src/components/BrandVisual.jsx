@@ -64,7 +64,7 @@ function computeScrollPose(p, isDesktop, anchorOffset, viewport) {
 
   if (isDesktop) {
     const startX = anchorOffset ? anchorOffset.x : Math.min(320, vw * 0.235);
-    const startY = anchorOffset ? anchorOffset.y : -vh * 0.08;
+    const startY = anchorOffset ? anchorOffset.y : -vh * 0.12;
 
     const driftX =
       lerp(startX, vw * 0.1, tHeroOut) +
@@ -429,7 +429,7 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
         <div className="brand-3d-stage w-full h-full flex items-center justify-center">
           <div
             ref={assemblyRef}
-            className="brand-3d-assembly w-[264px] sm:w-[320px] lg:w-[410px] xl:w-[450px]"
+            className="brand-3d-assembly w-[258px] sm:w-[310px] lg:w-[395px] xl:w-[435px]"
             style={{
               transform:
                 'translate3d(0px, 0px, 0px) rotateX(10deg) rotateY(-22deg) rotateZ(-2deg) scale3d(1, 1, 1)',
