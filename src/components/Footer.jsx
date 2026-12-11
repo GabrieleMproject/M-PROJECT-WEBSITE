@@ -17,7 +17,7 @@ export default function Footer() {
   const { mproject, condofast, peakdock } = PRODUCT_LEGAL_LINKS;
 
   return (
-    <footer className="relative overflow-hidden bg-[#0E243D] text-slate-300 border-t border-white/10 mt-auto">
+    <footer className="relative z-10 overflow-hidden bg-[#0E243D] text-slate-300 border-t border-white/10 mt-auto">
       <BrandVisual
         variant="watermark"
         className="absolute -right-28 -bottom-24 w-[520px] h-auto opacity-40"

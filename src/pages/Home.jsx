@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Cpu, Globe, Layers, Smartphone } from 'lucide-react';
 import BrandVisual from '../components/BrandVisual';
@@ -21,13 +21,17 @@ const SERVICE_ICONS = {
 
 export default function Home() {
   const { condofast, peakdock } = PRODUCT_LEGAL_LINKS;
+  const heroVisualAnchorRef = useRef(null);
 
   return (
-    <main id="main-content" className="flex-grow pt-16 lg:pt-[76px]">
-      {/* Minimalist Editorial Hero */}
-      <section className="surface-hero-glow border-b border-[#E6EAF0] py-16 sm:py-24 lg:py-28">
+    <main id="main-content" className="relative flex-grow pt-16 lg:pt-[76px]">
+      {/* Seamless Full-Page 3D Extruded M Project Monogram Animated on Scroll (zero box/frame) */}
+      <BrandVisual variant="scroll3d" heroAnchorRef={heroVisualAnchorRef} />
+
+      {/* Minimalist Editorial Hero — open transparent surface letting 3D monogram float freely */}
+      <section className="relative z-10 surface-hero-glow border-b border-[#E6EAF0]/90 py-16 sm:py-24 lg:py-32">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-7">
               <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#16375A]/80">
                 {HERO_CONTENT.badge}
@@ -54,7 +58,7 @@ export default function Home() {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-emerald-50 border border-[#DCE4EE] hover:border-emerald-200 text-[#0F172A] font-medium text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 bg-white/95 hover:bg-emerald-50 border border-[#DCE4EE] hover:border-emerald-200 text-[#0F172A] font-medium text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
                   <span>{HERO_CONTENT.secondaryCta}</span>
@@ -62,15 +66,21 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <BrandVisual variant="hero" />
-            </div>
+            {/* Invisible open-air spatial anchor (zero border, zero background) aligning the 3D monogram */}
+            <div
+              ref={heroVisualAnchorRef}
+              aria-hidden="true"
+              className="lg:col-span-5 h-[200px] sm:h-[240px] lg:h-[340px] pointer-events-none"
+            />
           </div>
         </div>
       </section>
 
       {/* Quiet 3-Pillar Hairline Strip */}
-      <section aria-label="Principi M Project" className="bg-white border-b border-[#E6EAF0]">
+      <section
+        aria-label="Principi M Project"
+        className="relative z-10 bg-white/82 backdrop-blur-[2px] border-b border-[#E6EAF0]"
+      >
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <ul className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E6EAF0]">
             {HOME_PRINCIPLES.map((principle) => {
@@ -92,7 +102,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="py-20 lg:py-28 space-y-24 lg:space-y-32">
+      <div className="relative z-10 py-20 lg:py-28 space-y-24 lg:space-y-32">
         {/* Services 2x2 Editorial Grid */}
         <section id="servizi" className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 scroll-mt-28">
           <div className="max-w-2xl mb-12 sm:mb-14 space-y-3">
@@ -113,7 +123,7 @@ export default function Home() {
               return (
                 <article
                   key={service.slug}
-                  className="group bg-white border border-[#E6EAF0] hover:border-[#16375A]/30 rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_20px_50px_-28px_rgba(22,55,90,0.18)]"
+                  className="group bg-white/92 backdrop-blur-[2px] border border-[#E6EAF0] hover:border-[#16375A]/30 rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_20px_50px_-28px_rgba(22,55,90,0.18)]"
                 >
                   <div>
                     <div className="w-11 h-11 rounded-2xl bg-[#EEF3F8] text-[#16375A] flex items-center justify-center mb-6">
@@ -145,7 +155,7 @@ export default function Home() {
         {/* Proprietary Brands Showcase */}
         <section
           id="progetti"
-          className="bg-white border-y border-[#E6EAF0] py-20 lg:py-28 scroll-mt-24"
+          className="bg-white/78 backdrop-blur-[2px] border-y border-[#E6EAF0] py-20 lg:py-28 scroll-mt-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12 sm:mb-14 space-y-3">
@@ -162,7 +172,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* CondoFAST Showcase */}
-              <article className="group bg-gradient-to-br from-white via-[#FAFAFB] to-[#EEF3F8]/80 border border-[#E6EAF0] hover:border-[#16375A]/30 rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300">
+              <article className="group bg-gradient-to-br from-white/95 via-[#FAFAFB]/95 to-[#EEF3F8]/85 border border-[#E6EAF0] hover:border-[#16375A]/30 rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
                     <CondoFastLogo size={40} theme="light" />
@@ -214,7 +224,7 @@ export default function Home() {
               </article>
 
               {/* PeakDock Showcase */}
-              <article className="group bg-gradient-to-br from-white via-[#FAFAFB] to-[#F3F5F8] border border-[#E6EAF0] hover:border-[#16375A]/30 rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300">
+              <article className="group bg-gradient-to-br from-white/95 via-[#FAFAFB]/95 to-[#F3F5F8]/90 border border-[#E6EAF0] hover:border-[#16375A]/30 rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
                     <img
