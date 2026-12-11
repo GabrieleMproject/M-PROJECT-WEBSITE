@@ -33,14 +33,14 @@ function buildRouteHead(route) {
     `    <meta property="og:url" content="${safeCanonical}" />`,
     `    <meta property="og:title" content="${safeTitle}" />`,
     `    <meta property="og:description" content="${safeDesc}" />`,
-    `    <meta property="og:image" content="https://mprojectsrl.it/og-image.png" />`,
+    `    <meta property="og:image" content="https://www.mprojectsrl.it/og-image.png" />`,
     `    <meta property="og:image:width" content="1200" />`,
     `    <meta property="og:image:height" content="630" />`,
     `    <meta property="og:image:alt" content="M Project S.r.l. — Software House B2B: Gestionali Cloud, Automazioni AI e App Mobile" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
     `    <meta name="twitter:title" content="${safeTitle}" />`,
     `    <meta name="twitter:description" content="${safeDesc}" />`,
-    `    <meta name="twitter:image" content="https://mprojectsrl.it/og-image.png" />`,
+    `    <meta name="twitter:image" content="https://www.mprojectsrl.it/og-image.png" />`,
   ].join('\n');
 }
 

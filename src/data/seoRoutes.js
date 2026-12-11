@@ -1,17 +1,17 @@
 import { SERVICES_BY_SLUG } from './servicesData.js';
 import { CONDOFAST_FAQS, CONTACT_FAQS, HOME_FAQS } from './siteContent.js';
 
-const ORG_ID = 'https://mprojectsrl.it/#organization';
-const WEBSITE_ID = 'https://mprojectsrl.it/#website';
-const OG_IMAGE = 'https://mprojectsrl.it/og-image.png';
+const ORG_ID = 'https://www.mprojectsrl.it/#organization';
+const WEBSITE_ID = 'https://www.mprojectsrl.it/#website';
+const OG_IMAGE = 'https://www.mprojectsrl.it/og-image.png';
 
 const BASE_ORGANIZATION = {
   '@type': ['Organization', 'ProfessionalService'],
   '@id': ORG_ID,
   name: 'M Project S.r.l.',
   legalName: 'M PROJECT S.R.L.',
-  url: 'https://mprojectsrl.it',
-  logo: 'https://mprojectsrl.it/icon-512.png',
+  url: 'https://www.mprojectsrl.it',
+  logo: 'https://www.mprojectsrl.it/icon-512.png',
   image: OG_IMAGE,
   description:
     "Software house B2B italiana con sede ad Albavilla (Como), operativa in Lombardia, in Italia e nell'Unione Europea. Progetta e sviluppa software gestionali cloud su misura, automazioni con Intelligenza Artificiale, app mobile iOS e Android e siti web ottimizzati per Google e AI Discovery (GEO). Società proprietaria dei brand CondoFAST e PeakDock.",
@@ -40,7 +40,7 @@ const BASE_ORGANIZATION = {
       contactType: 'sales',
       email: 'info@mprojectsrl.it',
       telephone: '+39 393 304 9952',
-      url: 'https://mprojectsrl.it/contact',
+      url: 'https://www.mprojectsrl.it/contact',
       availableLanguage: ['it', 'en'],
       areaServed: ['IT', 'EU'],
     },
@@ -78,7 +78,7 @@ function buildBreadcrumb(id, items) {
 export const SEO_ROUTES = [
   {
     path: '/',
-    canonical: 'https://mprojectsrl.it/',
+    canonical: 'https://www.mprojectsrl.it/',
     title: 'M Project S.r.l. | Software House B2B: Cloud, AI e App',
     description:
       'Software house B2B ad Albavilla (Como) attiva in Italia e UE: gestionali cloud su misura, automazioni AI, app mobile iOS/Android e i brand CondoFAST e PeakDock.',
@@ -113,7 +113,7 @@ export const SEO_ROUTES = [
                 itemOffered: {
                   '@type': 'Service',
                   name: 'Software Gestionali Cloud su Misura',
-                  url: 'https://mprojectsrl.it/servizi/gestionali-cloud',
+                  url: 'https://www.mprojectsrl.it/servizi/gestionali-cloud',
                 },
               },
               {
@@ -121,7 +121,7 @@ export const SEO_ROUTES = [
                 itemOffered: {
                   '@type': 'Service',
                   name: 'Automazioni Aziendali e Intelligenza Artificiale',
-                  url: 'https://mprojectsrl.it/servizi/automazioni-ai',
+                  url: 'https://www.mprojectsrl.it/servizi/automazioni-ai',
                 },
               },
               {
@@ -129,7 +129,7 @@ export const SEO_ROUTES = [
                 itemOffered: {
                   '@type': 'Service',
                   name: 'Sviluppo App Mobile iOS e Android',
-                  url: 'https://mprojectsrl.it/servizi/app-mobile',
+                  url: 'https://www.mprojectsrl.it/servizi/app-mobile',
                 },
               },
               {
@@ -137,7 +137,7 @@ export const SEO_ROUTES = [
                 itemOffered: {
                   '@type': 'Service',
                   name: 'Siti Web, E-Commerce e AI Discovery (GEO)',
-                  url: 'https://mprojectsrl.it/servizi/ai-discovery-geo',
+                  url: 'https://www.mprojectsrl.it/servizi/ai-discovery-geo',
                 },
               },
             ],
@@ -146,34 +146,34 @@ export const SEO_ROUTES = [
         {
           '@type': 'WebSite',
           '@id': WEBSITE_ID,
-          url: 'https://mprojectsrl.it',
+          url: 'https://www.mprojectsrl.it',
           name: 'M Project S.r.l.',
           inLanguage: 'it-IT',
           publisher: { '@id': ORG_ID },
         },
         {
           '@type': 'WebPage',
-          '@id': 'https://mprojectsrl.it/#webpage',
-          url: 'https://mprojectsrl.it/',
+          '@id': 'https://www.mprojectsrl.it/#webpage',
+          url: 'https://www.mprojectsrl.it/',
           name: 'M Project S.r.l. | Software House B2B: Cloud, AI e App',
           description:
             'Software house B2B ad Albavilla (Como) attiva in Italia e UE: gestionali cloud su misura, automazioni AI, app mobile iOS/Android e i brand CondoFAST e PeakDock.',
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
           about: { '@id': ORG_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/#breadcrumb' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/#breadcrumb' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
+        buildBreadcrumb('https://www.mprojectsrl.it/#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
         ]),
-        buildFaqSchema('https://mprojectsrl.it/#faq', HOME_FAQS),
+        buildFaqSchema('https://www.mprojectsrl.it/#faq', HOME_FAQS),
       ],
     },
   },
   {
     path: '/servizi/gestionali-cloud',
-    canonical: 'https://mprojectsrl.it/servizi/gestionali-cloud',
+    canonical: 'https://www.mprojectsrl.it/servizi/gestionali-cloud',
     title: 'Software Gestionali Cloud su Misura B2B | M Project S.r.l.',
     description:
       'Progettiamo gestionali cloud verticali, piattaforme SaaS e portali B2B per PMI e studi professionali in Lombardia, Italia e UE. Dati in Europa conformi GDPR.',
@@ -184,27 +184,27 @@ export const SEO_ROUTES = [
         BASE_ORGANIZATION,
         {
           '@type': 'WebPage',
-          '@id': 'https://mprojectsrl.it/servizi/gestionali-cloud#webpage',
-          url: 'https://mprojectsrl.it/servizi/gestionali-cloud',
+          '@id': 'https://www.mprojectsrl.it/servizi/gestionali-cloud#webpage',
+          url: 'https://www.mprojectsrl.it/servizi/gestionali-cloud',
           name: 'Software Gestionali Cloud su Misura B2B | M Project S.r.l.',
           description:
             'Progettiamo gestionali cloud verticali, piattaforme SaaS e portali B2B per PMI e studi professionali in Lombardia, Italia e UE. Dati in Europa conformi GDPR.',
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/servizi/gestionali-cloud#breadcrumb' },
-          mainEntity: { '@id': 'https://mprojectsrl.it/servizi/gestionali-cloud#service' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/servizi/gestionali-cloud#breadcrumb' },
+          mainEntity: { '@id': 'https://www.mprojectsrl.it/servizi/gestionali-cloud#service' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/servizi/gestionali-cloud#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
+        buildBreadcrumb('https://www.mprojectsrl.it/servizi/gestionali-cloud#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
           {
             name: 'Gestionali Cloud su Misura',
-            url: 'https://mprojectsrl.it/servizi/gestionali-cloud',
+            url: 'https://www.mprojectsrl.it/servizi/gestionali-cloud',
           },
         ]),
         {
           '@type': 'Service',
-          '@id': 'https://mprojectsrl.it/servizi/gestionali-cloud#service',
+          '@id': 'https://www.mprojectsrl.it/servizi/gestionali-cloud#service',
           serviceType: 'Sviluppo Software Gestionali Cloud su Misura e SaaS B2B',
           name: 'Software Gestionali Cloud su Misura B2B',
           description:
@@ -217,7 +217,7 @@ export const SEO_ROUTES = [
           },
         },
         buildFaqSchema(
-          'https://mprojectsrl.it/servizi/gestionali-cloud#faq',
+          'https://www.mprojectsrl.it/servizi/gestionali-cloud#faq',
           SERVICES_BY_SLUG['gestionali-cloud'].faqs
         ),
       ],
@@ -225,7 +225,7 @@ export const SEO_ROUTES = [
   },
   {
     path: '/servizi/automazioni-ai',
-    canonical: 'https://mprojectsrl.it/servizi/automazioni-ai',
+    canonical: 'https://www.mprojectsrl.it/servizi/automazioni-ai',
     title: 'Automazioni Aziendali e AI per Imprese | M Project S.r.l.',
     description:
       'Automazioni operative e Intelligenza Artificiale per fatture, DDT, email e rapportini: meno data entry manuale, controllo operatore attivo e conformità GDPR UE.',
@@ -236,27 +236,27 @@ export const SEO_ROUTES = [
         BASE_ORGANIZATION,
         {
           '@type': 'WebPage',
-          '@id': 'https://mprojectsrl.it/servizi/automazioni-ai#webpage',
-          url: 'https://mprojectsrl.it/servizi/automazioni-ai',
+          '@id': 'https://www.mprojectsrl.it/servizi/automazioni-ai#webpage',
+          url: 'https://www.mprojectsrl.it/servizi/automazioni-ai',
           name: 'Automazioni Aziendali e AI per Imprese | M Project S.r.l.',
           description:
             'Automazioni operative e Intelligenza Artificiale per fatture, DDT, email e rapportini: meno data entry manuale, controllo operatore attivo e conformità GDPR UE.',
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/servizi/automazioni-ai#breadcrumb' },
-          mainEntity: { '@id': 'https://mprojectsrl.it/servizi/automazioni-ai#service' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/servizi/automazioni-ai#breadcrumb' },
+          mainEntity: { '@id': 'https://www.mprojectsrl.it/servizi/automazioni-ai#service' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/servizi/automazioni-ai#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
+        buildBreadcrumb('https://www.mprojectsrl.it/servizi/automazioni-ai#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
           {
             name: 'Automazioni e Intelligenza Artificiale',
-            url: 'https://mprojectsrl.it/servizi/automazioni-ai',
+            url: 'https://www.mprojectsrl.it/servizi/automazioni-ai',
           },
         ]),
         {
           '@type': 'Service',
-          '@id': 'https://mprojectsrl.it/servizi/automazioni-ai#service',
+          '@id': 'https://www.mprojectsrl.it/servizi/automazioni-ai#service',
           serviceType: 'Automazioni Aziendali e Intelligenza Artificiale B2B',
           name: 'Automazioni Aziendali e Intelligenza Artificiale',
           description:
@@ -265,7 +265,7 @@ export const SEO_ROUTES = [
           areaServed: ['Como', 'Lecco', 'Lombardia', 'Italia', 'Unione Europea'],
         },
         buildFaqSchema(
-          'https://mprojectsrl.it/servizi/automazioni-ai#faq',
+          'https://www.mprojectsrl.it/servizi/automazioni-ai#faq',
           SERVICES_BY_SLUG['automazioni-ai'].faqs
         ),
       ],
@@ -273,7 +273,7 @@ export const SEO_ROUTES = [
   },
   {
     path: '/servizi/app-mobile',
-    canonical: 'https://mprojectsrl.it/servizi/app-mobile',
+    canonical: 'https://www.mprojectsrl.it/servizi/app-mobile',
     title: 'Sviluppo App Mobile iOS e Android B2B | M Project S.r.l.',
     description:
       'Sviluppiamo e pubblichiamo app mobile iOS e Android su Apple App Store e Google Play e Web App offline per squadre sul campo. Comprovato su CondoFAST.',
@@ -284,27 +284,27 @@ export const SEO_ROUTES = [
         BASE_ORGANIZATION,
         {
           '@type': 'WebPage',
-          '@id': 'https://mprojectsrl.it/servizi/app-mobile#webpage',
-          url: 'https://mprojectsrl.it/servizi/app-mobile',
+          '@id': 'https://www.mprojectsrl.it/servizi/app-mobile#webpage',
+          url: 'https://www.mprojectsrl.it/servizi/app-mobile',
           name: 'Sviluppo App Mobile iOS e Android B2B | M Project S.r.l.',
           description:
             'Sviluppiamo e pubblichiamo app mobile iOS e Android su Apple App Store e Google Play e Web App offline per squadre sul campo. Comprovato su CondoFAST.',
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/servizi/app-mobile#breadcrumb' },
-          mainEntity: { '@id': 'https://mprojectsrl.it/servizi/app-mobile#service' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/servizi/app-mobile#breadcrumb' },
+          mainEntity: { '@id': 'https://www.mprojectsrl.it/servizi/app-mobile#service' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/servizi/app-mobile#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
+        buildBreadcrumb('https://www.mprojectsrl.it/servizi/app-mobile#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
           {
             name: 'App Mobile iOS e Android',
-            url: 'https://mprojectsrl.it/servizi/app-mobile',
+            url: 'https://www.mprojectsrl.it/servizi/app-mobile',
           },
         ]),
         {
           '@type': 'Service',
-          '@id': 'https://mprojectsrl.it/servizi/app-mobile#service',
+          '@id': 'https://www.mprojectsrl.it/servizi/app-mobile#service',
           serviceType: 'Sviluppo Applicazioni Mobile iOS, Android e Web App Aziendali',
           name: 'Sviluppo App Mobile iOS e Android',
           description:
@@ -313,7 +313,7 @@ export const SEO_ROUTES = [
           areaServed: ['Como', 'Lecco', 'Lombardia', 'Italia', 'Unione Europea'],
         },
         buildFaqSchema(
-          'https://mprojectsrl.it/servizi/app-mobile#faq',
+          'https://www.mprojectsrl.it/servizi/app-mobile#faq',
           SERVICES_BY_SLUG['app-mobile'].faqs
         ),
       ],
@@ -321,7 +321,7 @@ export const SEO_ROUTES = [
   },
   {
     path: '/servizi/ai-discovery-geo',
-    canonical: 'https://mprojectsrl.it/servizi/ai-discovery-geo',
+    canonical: 'https://www.mprojectsrl.it/servizi/ai-discovery-geo',
     title: 'Siti Web, E-Commerce e AI Discovery GEO | M Project S.r.l.',
     description:
       'Siti web aziendali, configuratori ed e-commerce veloci, conformi GDPR e progettati per posizionarsi su Google, ChatGPT, Perplexity e Claude.',
@@ -332,27 +332,27 @@ export const SEO_ROUTES = [
         BASE_ORGANIZATION,
         {
           '@type': 'WebPage',
-          '@id': 'https://mprojectsrl.it/servizi/ai-discovery-geo#webpage',
-          url: 'https://mprojectsrl.it/servizi/ai-discovery-geo',
+          '@id': 'https://www.mprojectsrl.it/servizi/ai-discovery-geo#webpage',
+          url: 'https://www.mprojectsrl.it/servizi/ai-discovery-geo',
           name: 'Siti Web, E-Commerce e AI Discovery GEO | M Project S.r.l.',
           description:
             'Siti web aziendali, configuratori ed e-commerce veloci, conformi GDPR e progettati per posizionarsi su Google, ChatGPT, Perplexity e Claude.',
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/servizi/ai-discovery-geo#breadcrumb' },
-          mainEntity: { '@id': 'https://mprojectsrl.it/servizi/ai-discovery-geo#service' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/servizi/ai-discovery-geo#breadcrumb' },
+          mainEntity: { '@id': 'https://www.mprojectsrl.it/servizi/ai-discovery-geo#service' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/servizi/ai-discovery-geo#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
+        buildBreadcrumb('https://www.mprojectsrl.it/servizi/ai-discovery-geo#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
           {
             name: 'Siti Web, E-Commerce e AI Discovery',
-            url: 'https://mprojectsrl.it/servizi/ai-discovery-geo',
+            url: 'https://www.mprojectsrl.it/servizi/ai-discovery-geo',
           },
         ]),
         {
           '@type': 'Service',
-          '@id': 'https://mprojectsrl.it/servizi/ai-discovery-geo#service',
+          '@id': 'https://www.mprojectsrl.it/servizi/ai-discovery-geo#service',
           serviceType: 'Sviluppo Siti Web, E-Commerce e AI Discovery (GEO)',
           name: 'Siti Web, E-Commerce e AI Discovery (GEO)',
           description:
@@ -361,7 +361,7 @@ export const SEO_ROUTES = [
           areaServed: ['Como', 'Lecco', 'Lombardia', 'Italia', 'Unione Europea'],
         },
         buildFaqSchema(
-          'https://mprojectsrl.it/servizi/ai-discovery-geo#faq',
+          'https://www.mprojectsrl.it/servizi/ai-discovery-geo#faq',
           SERVICES_BY_SLUG['ai-discovery-geo'].faqs
         ),
       ],
@@ -369,7 +369,7 @@ export const SEO_ROUTES = [
   },
   {
     path: '/condofast',
-    canonical: 'https://mprojectsrl.it/condofast',
+    canonical: 'https://www.mprojectsrl.it/condofast',
     title: 'CondoFAST: Gestionale Cloud Condominio | M Project S.r.l.',
     description:
       'CondoFAST è il gestionale cloud e app iOS/Android di M Project S.r.l. per amministratori di condominio: art. 1130-bis, F24 4%, RAS, GDPR e archivio .ZIP.',
@@ -380,20 +380,20 @@ export const SEO_ROUTES = [
         BASE_ORGANIZATION,
         {
           '@type': 'WebPage',
-          '@id': 'https://mprojectsrl.it/condofast#webpage',
-          url: 'https://mprojectsrl.it/condofast',
+          '@id': 'https://www.mprojectsrl.it/condofast#webpage',
+          url: 'https://www.mprojectsrl.it/condofast',
           name: 'CondoFAST: Gestionale Cloud Condominio | M Project S.r.l.',
           description:
             'CondoFAST è il gestionale cloud e app iOS/Android di M Project S.r.l. per amministratori di condominio: art. 1130-bis, F24 4%, RAS, GDPR e archivio .ZIP.',
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/condofast#breadcrumb' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/condofast#breadcrumb' },
           mainEntity: { '@id': 'https://condofast.it/#software' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/condofast#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
-          { name: 'CondoFAST', url: 'https://mprojectsrl.it/condofast' },
+        buildBreadcrumb('https://www.mprojectsrl.it/condofast#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
+          { name: 'CondoFAST', url: 'https://www.mprojectsrl.it/condofast' },
         ]),
         {
           '@type': 'SoftwareApplication',
@@ -424,13 +424,13 @@ export const SEO_ROUTES = [
             'https://play.google.com/store/apps/details?id=it.mprojectsrl.condofast',
           ],
         },
-        buildFaqSchema('https://mprojectsrl.it/condofast#faq', CONDOFAST_FAQS),
+        buildFaqSchema('https://www.mprojectsrl.it/condofast#faq', CONDOFAST_FAQS),
       ],
     },
   },
   {
     path: '/contact',
-    canonical: 'https://mprojectsrl.it/contact',
+    canonical: 'https://www.mprojectsrl.it/contact',
     title: 'Contatti e Richiesta Consulenza Software | M Project S.r.l.',
     description:
       'Contatta M Project S.r.l. ad Albavilla (Como) per gestionali cloud, automazioni AI, app mobile o demo CondoFAST: info@mprojectsrl.it e +39 393 304 9952.',
@@ -441,28 +441,28 @@ export const SEO_ROUTES = [
         BASE_ORGANIZATION,
         {
           '@type': 'ContactPage',
-          '@id': 'https://mprojectsrl.it/contact#webpage',
-          url: 'https://mprojectsrl.it/contact',
+          '@id': 'https://www.mprojectsrl.it/contact#webpage',
+          url: 'https://www.mprojectsrl.it/contact',
           name: 'Contatti e Richiesta Consulenza Software | M Project S.r.l.',
           description:
             'Contatta M Project S.r.l. ad Albavilla (Como) per gestionali cloud, automazioni AI, app mobile o demo CondoFAST: info@mprojectsrl.it e +39 393 304 9952.',
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
           about: { '@id': ORG_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/contact#breadcrumb' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/contact#breadcrumb' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/contact#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
-          { name: 'Contatti', url: 'https://mprojectsrl.it/contact' },
+        buildBreadcrumb('https://www.mprojectsrl.it/contact#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
+          { name: 'Contatti', url: 'https://www.mprojectsrl.it/contact' },
         ]),
-        buildFaqSchema('https://mprojectsrl.it/contact#faq', CONTACT_FAQS),
+        buildFaqSchema('https://www.mprojectsrl.it/contact#faq', CONTACT_FAQS),
       ],
     },
   },
   {
     path: '/privacy-policy',
-    canonical: 'https://mprojectsrl.it/privacy-policy',
+    canonical: 'https://www.mprojectsrl.it/privacy-policy',
     title: 'Privacy Policy e Informativa GDPR | M Project S.r.l.',
     description:
       'Informativa sul trattamento dei dati personali ai sensi del GDPR (UE 2016/679) per il sito mprojectsrl.it e i servizi software di M Project S.r.l.',
@@ -472,26 +472,26 @@ export const SEO_ROUTES = [
       '@graph': [
         {
           '@type': 'WebPage',
-          '@id': 'https://mprojectsrl.it/privacy-policy#webpage',
-          url: 'https://mprojectsrl.it/privacy-policy',
+          '@id': 'https://www.mprojectsrl.it/privacy-policy#webpage',
+          url: 'https://www.mprojectsrl.it/privacy-policy',
           name: 'Privacy Policy e Informativa GDPR | M Project S.r.l.',
           description:
             'Informativa sul trattamento dei dati personali ai sensi del GDPR (UE 2016/679) per il sito mprojectsrl.it e i servizi software di M Project S.r.l.',
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/privacy-policy#breadcrumb' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/privacy-policy#breadcrumb' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/privacy-policy#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
-          { name: 'Privacy Policy', url: 'https://mprojectsrl.it/privacy-policy' },
+        buildBreadcrumb('https://www.mprojectsrl.it/privacy-policy#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
+          { name: 'Privacy Policy', url: 'https://www.mprojectsrl.it/privacy-policy' },
         ]),
       ],
     },
   },
   {
     path: '/termini-e-condizioni',
-    canonical: 'https://mprojectsrl.it/termini-e-condizioni',
+    canonical: 'https://www.mprojectsrl.it/termini-e-condizioni',
     title: "Termini e Condizioni d'Uso del Sito | M Project S.r.l.",
     description:
       "Termini e Condizioni d'Uso del sito mprojectsrl.it, tutela della proprietà intellettuale e disciplina dei servizi digitali di M Project S.r.l. (Foro di Como).",
@@ -501,26 +501,26 @@ export const SEO_ROUTES = [
       '@graph': [
         {
           '@type': 'WebPage',
-          '@id': 'https://mprojectsrl.it/termini-e-condizioni#webpage',
-          url: 'https://mprojectsrl.it/termini-e-condizioni',
+          '@id': 'https://www.mprojectsrl.it/termini-e-condizioni#webpage',
+          url: 'https://www.mprojectsrl.it/termini-e-condizioni',
           name: "Termini e Condizioni d'Uso del Sito | M Project S.r.l.",
           description:
             "Termini e Condizioni d'Uso del sito mprojectsrl.it, tutela della proprietà intellettuale e disciplina dei servizi digitali di M Project S.r.l. (Foro di Como).",
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/termini-e-condizioni#breadcrumb' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/termini-e-condizioni#breadcrumb' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/termini-e-condizioni#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
-          { name: 'Termini e Condizioni', url: 'https://mprojectsrl.it/termini-e-condizioni' },
+        buildBreadcrumb('https://www.mprojectsrl.it/termini-e-condizioni#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
+          { name: 'Termini e Condizioni', url: 'https://www.mprojectsrl.it/termini-e-condizioni' },
         ]),
       ],
     },
   },
   {
     path: '/cookie-policy',
-    canonical: 'https://mprojectsrl.it/cookie-policy',
+    canonical: 'https://www.mprojectsrl.it/cookie-policy',
     title: 'Cookie Policy e Preferenze Privacy | M Project S.r.l.',
     description:
       'Cookie Policy di mprojectsrl.it: utilizzo esclusivo di cookie tecnici essenziali, assenza di tracciamento pubblicitario di terze parti e gestione preferenze.',
@@ -530,19 +530,19 @@ export const SEO_ROUTES = [
       '@graph': [
         {
           '@type': 'WebPage',
-          '@id': 'https://mprojectsrl.it/cookie-policy#webpage',
-          url: 'https://mprojectsrl.it/cookie-policy',
+          '@id': 'https://www.mprojectsrl.it/cookie-policy#webpage',
+          url: 'https://www.mprojectsrl.it/cookie-policy',
           name: 'Cookie Policy e Preferenze Privacy | M Project S.r.l.',
           description:
             'Cookie Policy di mprojectsrl.it: utilizzo esclusivo di cookie tecnici essenziali, assenza di tracciamento pubblicitario di terze parti e gestione preferenze.',
           primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           isPartOf: { '@id': WEBSITE_ID },
-          breadcrumb: { '@id': 'https://mprojectsrl.it/cookie-policy#breadcrumb' },
+          breadcrumb: { '@id': 'https://www.mprojectsrl.it/cookie-policy#breadcrumb' },
           inLanguage: 'it-IT',
         },
-        buildBreadcrumb('https://mprojectsrl.it/cookie-policy#breadcrumb', [
-          { name: 'Home', url: 'https://mprojectsrl.it/' },
-          { name: 'Cookie Policy', url: 'https://mprojectsrl.it/cookie-policy' },
+        buildBreadcrumb('https://www.mprojectsrl.it/cookie-policy#breadcrumb', [
+          { name: 'Home', url: 'https://www.mprojectsrl.it/' },
+          { name: 'Cookie Policy', url: 'https://www.mprojectsrl.it/cookie-policy' },
         ]),
       ],
     },

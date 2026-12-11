@@ -18,24 +18,60 @@ import { PRODUCT_LEGAL_LINKS } from '../lib/legalLinks';
 import { CONTACT_FAQS, CONTACT_SERVICES } from '../data/siteContent';
 
 const HAS_RECAPTCHA = Boolean(import.meta.env.VITE_RECAPTCHA_SITE_KEY);
+const MAX_PREFILL_SUBJECT = 140;
+const MAX_PREFILL_MESSAGE = 1200;
 
-function ContactFormInner({ executeRecaptcha, initialService }) {
+const SERVICE_ALIASES = {
+  'gestionali-cloud': 'Software Gestionale Cloud su Misura',
+  'automazioni-ai': 'Automazioni & Intelligenza Artificiale',
+  'app-mobile': 'Sviluppo App Mobile iOS & Android',
+  'ai-discovery-geo': 'Siti Web, E-Commerce & AI Discovery',
+  condofast: 'CondoFAST — Demo / Informazioni',
+};
+
+function sanitizeQueryParam(value, maxLength, allowNewlines = false) {
+  if (typeof value !== 'string') return '';
+  const cleaned = allowNewlines
+    ? value.replace(/[^\S\n\r]+/g, ' ').replace(/\r\n?/g, '\n')
+    : value.replace(/\s+/g, ' ');
+  return cleaned.trim().slice(0, maxLength);
+}
+
+function resolveInitialService(rawService) {
+  const cleaned = sanitizeQueryParam(rawService, 120);
+  if (!cleaned) return '';
+  const exact = CONTACT_SERVICES.find(
+    (srv) => srv.toLowerCase() === cleaned.toLowerCase()
+  );
+  if (exact) return exact;
+  return SERVICE_ALIASES[cleaned.toLowerCase()] || '';
+}
+
+function ContactFormInner({
+  executeRecaptcha,
+  initialService,
+  initialSubject,
+  initialMessage,
+}) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    subject: '',
+    subject: initialSubject || '',
     service: initialService || '',
-    message: '',
+    message: initialMessage || '',
   });
   const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
-    if (initialService && CONTACT_SERVICES.includes(initialService)) {
-      setFormData((prev) => ({ ...prev, service: initialService }));
-    }
-  }, [initialService]);
+    setFormData((prev) => ({
+      ...prev,
+      service: initialService || prev.service,
+      subject: initialSubject || prev.subject,
+      message: initialMessage || prev.message,
+    }));
+  }, [initialService, initialSubject, initialMessage]);
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -284,14 +320,27 @@ function ContactFormInner({ executeRecaptcha, initialService }) {
   );
 }
 
-function RecaptchaContactForm({ initialService }) {
+function RecaptchaContactForm({ initialService, initialSubject, initialMessage }) {
   const { executeRecaptcha } = useGoogleReCaptcha();
-  return <ContactFormInner executeRecaptcha={executeRecaptcha} initialService={initialService} />;
+  return (
+    <ContactFormInner
+      executeRecaptcha={executeRecaptcha}
+      initialService={initialService}
+      initialSubject={initialSubject}
+      initialMessage={initialMessage}
+    />
+  );
 }
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
-  const initialService = searchParams.get('servizio') || '';
+  const initialService = resolveInitialService(searchParams.get('servizio'));
+  const initialSubject = sanitizeQueryParam(searchParams.get('oggetto'), MAX_PREFILL_SUBJECT);
+  const initialMessage = sanitizeQueryParam(
+    searchParams.get('messaggio'),
+    MAX_PREFILL_MESSAGE,
+    true
+  );
 
   return (
     <main id="main-content" className="flex-grow pt-16 lg:pt-[76px]">
@@ -425,9 +474,18 @@ export default function Contact() {
             {/* Right Form */}
             <div className="lg:col-span-7">
               {HAS_RECAPTCHA && typeof window !== 'undefined' ? (
-                <RecaptchaContactForm initialService={initialService} />
+                <RecaptchaContactForm
+                  initialService={initialService}
+                  initialSubject={initialSubject}
+                  initialMessage={initialMessage}
+                />
               ) : (
-                <ContactFormInner executeRecaptcha={null} initialService={initialService} />
+                <ContactFormInner
+                  executeRecaptcha={null}
+                  initialService={initialService}
+                  initialSubject={initialSubject}
+                  initialMessage={initialMessage}
+                />
               )}
             </div>
           </div>

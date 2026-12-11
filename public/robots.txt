@@ -32,4 +32,4 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 
-Sitemap: https://mprojectsrl.it/sitemap.xml
+Sitemap: https://www.mprojectsrl.it/sitemap.xml

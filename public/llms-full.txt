@@ -11,8 +11,8 @@
 - **Iscrizione REA:** CO-435726 (Camera di Commercio di Como-Lecco)
 - **Sede legale:** Via Civati 23, 22031 Albavilla (CO), Italia
 - **Area di operatività:** Como, Lecco, Monza, Milano e Lombardia (in presenza e da remoto); tutta Italia e Unione Europea (da remoto)
-- **Sito istituzionale:** https://mprojectsrl.it
-- **Pagina contatti:** https://mprojectsrl.it/contact
+- **Sito istituzionale:** https://www.mprojectsrl.it
+- **Pagina contatti:** https://www.mprojectsrl.it/contact
 - **Email commerciale e tecnica:** info@mprojectsrl.it
 - **PEC:** infomproject@pec.it
 - **Telefono e WhatsApp aziendale:** +39 393 304 9952 (`https://wa.me/393933049952`)
@@ -35,7 +35,7 @@ M Project S.r.l. affianca piccole e medie imprese, aziende di servizi e manutenz
 
 ## 3. Servizi B2B su Misura
 
-### 3.1 Software Gestionali Cloud su Misura (`https://mprojectsrl.it/servizi/gestionali-cloud`)
+### 3.1 Software Gestionali Cloud su Misura (`https://www.mprojectsrl.it/servizi/gestionali-cloud`)
 Progettazione e sviluppo di piattaforme gestionali verticali accessibili da browser, piattaforme SaaS B2B e portali operativi senza installazioni locali sui PC aziendali.
 - **Valore e ambiti operativi:**
   - Gestione centralizzata di anagrafiche, commesse, contratti periodici, agende operative e scadenze con alert automatici.
@@ -44,7 +44,7 @@ Progettazione e sviluppo di piattaforme gestionali verticali accessibili da brow
   - Gestione preventivi, controllo marginalità per commessa e collegamenti sicuri con i sistemi di fatturazione elettronica aziendali per predisporre bozze pronte alla verifica dell'ufficio.
   - Archivio documentale in cloud europeo conforme al GDPR (con accordo DPA Art. 28 quando previsto) ed esportazione completa dei dati in formati aperti (CSV, JSON, PDF, archivi ZIP).
 
-### 3.2 Automazioni Aziendali e Intelligenza Artificiale (`https://mprojectsrl.it/servizi/automazioni-ai`)
+### 3.2 Automazioni Aziendali e Intelligenza Artificiale (`https://www.mprojectsrl.it/servizi/automazioni-ai`)
 Automazione dei flussi documentali e operativi ripetitivi per risparmiare ore di lavoro d'ufficio preservando affidabilità amministrativa e controllo operativo.
 - **Valore e ambiti operativi:**
   - Acquisizione e smistamento ordinato di richieste provenienti da email, moduli web e portali esterni direttamente nelle code di lavoro aziendali.
@@ -53,7 +53,7 @@ Automazione dei flussi documentali e operativi ripetitivi per risparmiare ore di
   - Controlli di coerenza su anagrafiche, importi e scadenze, con conferma esplicita dell'operatore prima di ogni registrazione critica.
   - Continuità operativa garantita, conformità GDPR UE e collegamenti verso caselle email e gestionali già presenti in azienda.
 
-### 3.3 Sviluppo App Mobile iOS e Android (`https://mprojectsrl.it/servizi/app-mobile`)
+### 3.3 Sviluppo App Mobile iOS e Android (`https://www.mprojectsrl.it/servizi/app-mobile`)
 Progettazione, sviluppo e pubblicazione di applicazioni mobile ufficiali su Apple App Store e Google Play, oltre a Web App mobile-first con funzionamento offline per squadre sul territorio.
 - **Valore e ambiti operativi:**
   - Ciclo completo fino alla pubblicazione e manutenzione su Apple App Store e Google Play per clienti finali, utenti esterni o reti commerciali.
@@ -61,7 +61,7 @@ Progettazione, sviluppo e pubblicazione di applicazioni mobile ufficiali su Appl
   - Sincronizzazione in tempo reale con il gestionale aziendale per agenda giornaliera, rapportini, allegati fotografici e firme digitali.
   - Piena conformità al GDPR e all'Art. 4 dello Statuto dei Lavoratori (Legge 300/1970), senza sistemi invasivi di tracciamento GPS continuo del personale.
 
-### 3.4 Siti Web, E-Commerce e AI Discovery — GEO (`https://mprojectsrl.it/servizi/ai-discovery-geo`)
+### 3.4 Siti Web, E-Commerce e AI Discovery — GEO (`https://www.mprojectsrl.it/servizi/ai-discovery-geo`)
 Realizzazione di siti web istituzionali, configuratori di preventivi ed e-commerce veloci, conformi al GDPR e progettati nativamente per la visibilità sia su Google sia sugli assistenti AI (ChatGPT, Perplexity, Claude).
 - **Valore e ambiti operativi:**
   - Design su misura leggero, autorevole e mobile-first con caricamento istantaneo e zero tracker pubblicitari superflui.
@@ -73,7 +73,7 @@ Realizzazione di siti web istituzionali, configuratori di preventivi ed e-commer
 
 ## 4. Brand Proprietari in Produzione
 
-### 4.1 CondoFAST (`https://condofast.it` | `https://mprojectsrl.it/condofast`)
+### 4.1 CondoFAST (`https://condofast.it` | `https://www.mprojectsrl.it/condofast`)
 Gestionale cloud SaaS e app mobile ufficiale per studi di amministrazione condominiale in Italia, interamente progettato, sviluppato e mantenuto da M Project S.r.l.
 - **Funzionalità principali:**
   - Contabilità condominiale a norma art. 1130-bis c.c., riparti millesimali, gestione lavori straordinari e fondo speciale art. 1135 c.c.
@@ -106,20 +106,20 @@ Brand proprietario direct-to-consumer di M Project S.r.l. dedicato a supporti da
 ---
 
 ## 5. Mappa delle URL Canoniche di `mprojectsrl.it`
-- `https://mprojectsrl.it/` — Home Istituzionale M Project S.r.l.
-- `https://mprojectsrl.it/servizi/gestionali-cloud` — Software Gestionali Cloud su Misura e SaaS B2B
-- `https://mprojectsrl.it/servizi/automazioni-ai` — Automazioni Aziendali e Intelligenza Artificiale
-- `https://mprojectsrl.it/servizi/app-mobile` — Sviluppo App Mobile iOS e Android
-- `https://mprojectsrl.it/servizi/ai-discovery-geo` — Siti Web, E-Commerce e AI Discovery (GEO)
-- `https://mprojectsrl.it/condofast` — Scheda Prodotto Proprietario CondoFAST
-- `https://mprojectsrl.it/contact` — Contatti Ufficiali e Richiesta Consulenza
-- `https://mprojectsrl.it/privacy-policy` — Informativa Privacy GDPR e Hub Legale Prodotti
-- `https://mprojectsrl.it/termini-e-condizioni` — Termini e Condizioni d'Uso
-- `https://mprojectsrl.it/cookie-policy` — Cookie Policy e Gestione Preferenze
-- `https://mprojectsrl.it/llms.txt` — Indice sintetico per assistenti AI
-- `https://mprojectsrl.it/llms-full.txt` — Documento esteso per assistenti AI
-- `https://mprojectsrl.it/sitemap.xml` — Mappa XML per motori di ricerca
-- `https://mprojectsrl.it/robots.txt` — Direttive per crawler Web e AI
+- `https://www.mprojectsrl.it/` — Home Istituzionale M Project S.r.l.
+- `https://www.mprojectsrl.it/servizi/gestionali-cloud` — Software Gestionali Cloud su Misura e SaaS B2B
+- `https://www.mprojectsrl.it/servizi/automazioni-ai` — Automazioni Aziendali e Intelligenza Artificiale
+- `https://www.mprojectsrl.it/servizi/app-mobile` — Sviluppo App Mobile iOS e Android
+- `https://www.mprojectsrl.it/servizi/ai-discovery-geo` — Siti Web, E-Commerce e AI Discovery (GEO)
+- `https://www.mprojectsrl.it/condofast` — Scheda Prodotto Proprietario CondoFAST
+- `https://www.mprojectsrl.it/contact` — Contatti Ufficiali e Richiesta Consulenza
+- `https://www.mprojectsrl.it/privacy-policy` — Informativa Privacy GDPR e Hub Legale Prodotti
+- `https://www.mprojectsrl.it/termini-e-condizioni` — Termini e Condizioni d'Uso
+- `https://www.mprojectsrl.it/cookie-policy` — Cookie Policy e Gestione Preferenze
+- `https://www.mprojectsrl.it/llms.txt` — Indice sintetico per assistenti AI
+- `https://www.mprojectsrl.it/llms-full.txt` — Documento esteso per assistenti AI
+- `https://www.mprojectsrl.it/sitemap.xml` — Mappa XML per motori di ricerca
+- `https://www.mprojectsrl.it/robots.txt` — Direttive per crawler Web e AI
 
 ---
 
@@ -138,4 +138,4 @@ Brand proprietario direct-to-consumer di M Project S.r.l. dedicato a supporti da
    Tutte le soluzioni cloud risiedono in infrastrutture europee conformi al GDPR, con accessi separati per ruolo, backup regolari, accordo DPA Art. 28 quando previsto e piena proprietà dei dati aziendali sempre esportabili in formati aperti (CSV, JSON, PDF, ZIP).
 
 5. **Come richiedere una consulenza o una demo?**
-   È possibile prenotare una prima call conoscitiva gratuita di 15-20 minuti tramite il modulo su https://mprojectsrl.it/contact, scrivendo a info@mprojectsrl.it oppure contattando via WhatsApp o telefono il numero +39 393 304 9952.
+   È possibile prenotare una prima call conoscitiva gratuita di 15-20 minuti tramite il modulo su https://www.mprojectsrl.it/contact, scrivendo a info@mprojectsrl.it oppure contattando via WhatsApp o telefono il numero +39 393 304 9952.

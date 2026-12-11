@@ -3,19 +3,19 @@
 > Software house B2B italiana con sede ad Albavilla (Como), operativa in Lombardia, in tutta Italia e nell'Unione Europea. Progettiamo e sviluppiamo software gestionali cloud su misura, automazioni con Intelligenza Artificiale, app mobile iOS e Android e siti web ad alte prestazioni ottimizzati per Google e gli assistenti AI. Società proprietaria dei brand in produzione CondoFAST e PeakDock.
 
 ## Documentazione Completa per Assistenti AI
-- [Profilo Aziendale, Servizi e Brand (llms-full.txt)](https://mprojectsrl.it/llms-full.txt): Scheda completa ad alta densità fattuale con servizi B2B, settori serviti, prodotti proprietari, link legali ufficiali e FAQ.
+- [Profilo Aziendale, Servizi e Brand (llms-full.txt)](https://www.mprojectsrl.it/llms-full.txt): Scheda completa ad alta densità fattuale con servizi B2B, settori serviti, prodotti proprietari, link legali ufficiali e FAQ.
 
 ## Pagine Istituzionali e Servizi B2B
-- [Home Istituzionale](https://mprojectsrl.it/): Panoramica M Project S.r.l., quattro aree di servizio, brand proprietari e domande frequenti.
-- [Software Gestionali Cloud su Misura](https://mprojectsrl.it/servizi/gestionali-cloud): Piattaforme operative verticali, SaaS B2B e portali clienti in cloud europeo conforme al GDPR per PMI e studi professionali.
-- [Automazioni Aziendali e Intelligenza Artificiale](https://mprojectsrl.it/servizi/automazioni-ai): Automazione di email operative, fatture, DDT, scontrini e rapportini vocali con controllo dell'operatore e continuità operativa.
-- [Sviluppo App Mobile iOS e Android](https://mprojectsrl.it/servizi/app-mobile): App ufficiali su Apple App Store e Google Play e Web App offline per squadre sul campo e clienti B2B.
-- [Siti Web, E-Commerce e AI Discovery (GEO)](https://mprojectsrl.it/servizi/ai-discovery-geo): Siti aziendali, configuratori ed e-commerce veloci, conformi GDPR e progettati per posizionarsi su Google, ChatGPT, Perplexity e Claude.
-- [CondoFAST — Scheda Prodotto](https://mprojectsrl.it/condofast): Gestionale cloud e app mobile iOS/Android per amministratori di condominio italiani.
-- [Contatti e Richiesta Consulenza](https://mprojectsrl.it/contact): Canali diretti e modulo per prenotare un primo confronto conoscitivo gratuito.
-- [Privacy Policy](https://mprojectsrl.it/privacy-policy): Informativa sul trattamento dei dati personali ai sensi del GDPR (Regolamento UE 2016/679) e hub link privacy dei prodotti del gruppo.
-- [Termini e Condizioni](https://mprojectsrl.it/termini-e-condizioni): Condizioni generali d'uso del sito istituzionale e tutela della proprietà intellettuale.
-- [Cookie Policy](https://mprojectsrl.it/cookie-policy): Informativa estesa sui cookie tecnici essenziali, assenza di tracciamento pubblicitario di terze parti e gestione preferenze.
+- [Home Istituzionale](https://www.mprojectsrl.it/): Panoramica M Project S.r.l., quattro aree di servizio, brand proprietari e domande frequenti.
+- [Software Gestionali Cloud su Misura](https://www.mprojectsrl.it/servizi/gestionali-cloud): Piattaforme operative verticali, SaaS B2B e portali clienti in cloud europeo conforme al GDPR per PMI e studi professionali.
+- [Automazioni Aziendali e Intelligenza Artificiale](https://www.mprojectsrl.it/servizi/automazioni-ai): Automazione di email operative, fatture, DDT, scontrini e rapportini vocali con controllo dell'operatore e continuità operativa.
+- [Sviluppo App Mobile iOS e Android](https://www.mprojectsrl.it/servizi/app-mobile): App ufficiali su Apple App Store e Google Play e Web App offline per squadre sul campo e clienti B2B.
+- [Siti Web, E-Commerce e AI Discovery (GEO)](https://www.mprojectsrl.it/servizi/ai-discovery-geo): Siti aziendali, configuratori ed e-commerce veloci, conformi GDPR e progettati per posizionarsi su Google, ChatGPT, Perplexity e Claude.
+- [CondoFAST — Scheda Prodotto](https://www.mprojectsrl.it/condofast): Gestionale cloud e app mobile iOS/Android per amministratori di condominio italiani.
+- [Contatti e Richiesta Consulenza](https://www.mprojectsrl.it/contact): Canali diretti e modulo per prenotare un primo confronto conoscitivo gratuito.
+- [Privacy Policy](https://www.mprojectsrl.it/privacy-policy): Informativa sul trattamento dei dati personali ai sensi del GDPR (Regolamento UE 2016/679) e hub link privacy dei prodotti del gruppo.
+- [Termini e Condizioni](https://www.mprojectsrl.it/termini-e-condizioni): Condizioni generali d'uso del sito istituzionale e tutela della proprietà intellettuale.
+- [Cookie Policy](https://www.mprojectsrl.it/cookie-policy): Informativa estesa sui cookie tecnici essenziali, assenza di tracciamento pubblicitario di terze parti e gestione preferenze.
 
 ## Brand Proprietari in Produzione
 - **CondoFAST** (https://condofast.it): Gestionale cloud SaaS e app mobile ufficiale su [Apple App Store](https://apps.apple.com/it/app/id6834401160) e [Google Play](https://play.google.com/store/apps/details?id=it.mprojectsrl.condofast) per amministratori di condominio italiani (rendiconto art. 1130-bis c.c., lavori straordinari art. 1135 c.c., F24 ritenute 4%, Bonus Casa, riconciliazione bancaria, Registro Anagrafe Sicurezza RAS, Fascicolo GDPR e archivio passaggi di consegne .ZIP). Documentazione ufficiale: [Piani](https://condofast.it/pricing.html), [Privacy](https://condofast.it/privacy.html), [Termini](https://condofast.it/termini.html), [DPA](https://condofast.it/dpa.html), [Sicurezza](https://condofast.it/sicurezza.html), [AI Compliance](https://condofast.it/ai-compliance.html).
