@@ -467,7 +467,7 @@ export default function Home() {
                 Brand proprietari
               </p>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#0F172A] leading-tight">
-                Prodotti progettati, lanciati e gestiti da M Project S.r.l.
+                Prodotti progettati, lanciati e gestiti da noi.
               </h2>
               <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
                 Portiamo nei progetti dei nostri clienti la stessa concretezza con cui costruiamo e facciamo crescere ogni giorno i nostri brand.
