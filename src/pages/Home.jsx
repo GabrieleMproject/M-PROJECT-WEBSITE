@@ -392,12 +392,8 @@ export default function Home() {
               return (
                 <li
                   key={label}
-                  className="py-4 sm:py-5 md:px-8 first:md:pl-0 last:md:pr-0 flex items-center gap-3"
+                  className="py-4 sm:py-5 md:px-8 first:md:pl-0 last:md:pr-0 flex items-center"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full bg-[#16375A] shrink-0"
-                  />
                   <span className="text-sm sm:text-[15px] font-medium text-[#0F172A]">{label}</span>
                 </li>
               );
