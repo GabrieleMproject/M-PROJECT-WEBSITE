@@ -473,7 +473,7 @@ export default function Contact() {
 
             {/* Right Form */}
             <div className="lg:col-span-7">
-              {HAS_RECAPTCHA && typeof window !== 'undefined' ? (
+              {HAS_RECAPTCHA ? (
                 <RecaptchaContactForm
                   initialService={initialService}
                   initialSubject={initialSubject}

@@ -315,6 +315,7 @@ function ExtrudedMonogramGeometry({ uid }) {
 }
 
 function ScrollMonogram3D({ uid, heroAnchorRef }) {
+  const rootRef = useRef(null);
   const floorShadowLayerRef = useRef(null);
   const floorShadowPosRef = useRef(null);
   const stageOpacityRef = useRef(null);
@@ -337,31 +338,49 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
   useIsomorphicLayoutEffect(() => {
     if (typeof window === 'undefined') return undefined;
 
+    const rootEl = rootRef.current;
     const floorShadowLayer = floorShadowLayerRef.current;
     const floorShadowPos = floorShadowPosRef.current;
     const stageOpacity = stageOpacityRef.current;
     const assembly = assemblyRef.current;
-    if (!stageOpacity || !assembly) return undefined;
+    if (!rootEl || !stageOpacity || !assembly) return undefined;
 
     let viewport = { w: window.innerWidth, h: window.innerHeight };
     let isDesktop = viewport.w >= 1024;
     let anchorOffset = null;
+    let hasValidAnchor = false;
+    let isRevealed = rootEl.style.opacity === '1' && rootEl.style.visibility === 'visible';
 
     const measureAnchor = () => {
-      viewport = { w: window.innerWidth, h: window.innerHeight };
-      isDesktop = viewport.w >= 1024;
+      const stageRect = rootEl.getBoundingClientRect();
+      const stageW =
+        stageRect.width > 0
+          ? stageRect.width
+          : document.documentElement.clientWidth || window.innerWidth;
+      const stageH = stageRect.height > 0 ? stageRect.height : window.innerHeight;
+      viewport = { w: stageW, h: stageH };
+      isDesktop = window.innerWidth >= 1024;
+
       const anchorEl = heroAnchorRef?.current;
       if (anchorEl) {
         const rect = anchorEl.getBoundingClientRect();
-        const docCenterX = rect.left + rect.width / 2;
-        const docCenterY = rect.top + window.scrollY + rect.height / 2;
-        anchorOffset = {
-          x: docCenterX - viewport.w / 2,
-          y: docCenterY - viewport.h / 2,
-        };
-      } else {
-        anchorOffset = null;
+        if (rect.width > 0 && rect.height > 0) {
+          const docCenterX = rect.left + rect.width / 2;
+          const docCenterY = rect.top + window.scrollY + rect.height / 2;
+          anchorOffset = {
+            x: docCenterX - (stageRect.left + stageW / 2),
+            y: docCenterY - (stageRect.top + stageH / 2),
+          };
+          hasValidAnchor = true;
+          return true;
+        }
+        hasValidAnchor = false;
+        return false;
       }
+
+      anchorOffset = null;
+      hasValidAnchor = true;
+      return true;
     };
 
     const getScrollProgress = () => {
@@ -372,7 +391,12 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
       return clamp(window.scrollY / maxScroll, 0, 1);
     };
 
-    measureAnchor();
+    const revealIfReady = () => {
+      if (!hasValidAnchor || isRevealed) return;
+      isRevealed = true;
+      rootEl.style.visibility = 'visible';
+      rootEl.style.opacity = '1';
+    };
 
     // Opacity & SVG floor shadow stay strictly OUTSIDE .brand-3d-stage so Chromium NEVER flattens preserve-3d
     const applyPose = (pose, shadowOpacity) => {
@@ -389,10 +413,16 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
         floorShadowPos.style.transform = `translate3d(${pose.startX.toFixed(2)}px, ${(pose.startY + scrollShiftY).toFixed(2)}px, 0px)`;
         floorShadowLayer.style.opacity = shadowOpacity === 0 ? '0' : shadowOpacity.toFixed(4);
       }
+
+      revealIfReady();
     };
+
+    const anchorEl = heroAnchorRef?.current;
+    let syncRafId = 0;
 
     if (reducedMotion) {
       const updateStatic = () => {
+        if (!hasValidAnchor) return;
         const p = getScrollProgress();
         const staticPose = computeScrollPose(0, isDesktop, anchorOffset, viewport);
         const fade = smoothstep(0.02, 0.16, p);
@@ -408,16 +438,35 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
           computeFloorShadowOpacity(window.scrollY)
         );
       };
-      const handleStaticResize = () => {
-        measureAnchor();
-        updateStatic();
+      const syncStaticLayout = () => {
+        if (measureAnchor()) {
+          updateStatic();
+        }
       };
-      updateStatic();
+
+      syncStaticLayout();
+      syncRafId = window.requestAnimationFrame(syncStaticLayout);
+
+      const resizeObserver =
+        typeof ResizeObserver !== 'undefined'
+          ? new ResizeObserver(syncStaticLayout)
+          : null;
+      if (resizeObserver) {
+        if (anchorEl) resizeObserver.observe(anchorEl);
+        resizeObserver.observe(rootEl);
+      }
+
       window.addEventListener('scroll', updateStatic, { passive: true });
-      window.addEventListener('resize', handleStaticResize, { passive: true });
+      window.addEventListener('resize', syncStaticLayout, { passive: true });
+      window.addEventListener('load', syncStaticLayout, { passive: true });
+      window.addEventListener('pageshow', syncStaticLayout, { passive: true });
       return () => {
+        if (syncRafId) window.cancelAnimationFrame(syncRafId);
+        resizeObserver?.disconnect();
         window.removeEventListener('scroll', updateStatic);
-        window.removeEventListener('resize', handleStaticResize);
+        window.removeEventListener('resize', syncStaticLayout);
+        window.removeEventListener('load', syncStaticLayout);
+        window.removeEventListener('pageshow', syncStaticLayout);
       };
     }
 
@@ -431,11 +480,26 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
     let rafId = 0;
 
     const renderPose = () => {
+      if (!hasValidAnchor) return;
       const pose = computeScrollPose(currentP, isDesktop, anchorOffset, viewport);
       applyPose(pose, currentShadow);
     };
 
-    renderPose();
+    const syncImmediate = () => {
+      if (!measureAnchor()) return;
+      targetP = getScrollProgress();
+      currentP = targetP;
+      targetShadow = computeFloorShadowOpacity(window.scrollY);
+      currentShadow = targetShadow;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      renderPose();
+    };
+
+    syncImmediate();
+    syncRafId = window.requestAnimationFrame(syncImmediate);
 
     const tick = () => {
       currentP = lerp(currentP, targetP, 0.11);
@@ -465,33 +529,42 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
     };
 
     const handleScroll = () => {
+      if (!hasValidAnchor && !measureAnchor()) return;
       targetP = getScrollProgress();
       targetShadow = computeFloorShadowOpacity(window.scrollY);
       scheduleTick();
     };
 
-    const handleResize = () => {
-      measureAnchor();
-      targetP = getScrollProgress();
-      targetShadow = computeFloorShadowOpacity(window.scrollY);
-      currentShadow = targetShadow;
-      renderPose();
-    };
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(syncImmediate)
+        : null;
+    if (resizeObserver) {
+      if (anchorEl) resizeObserver.observe(anchorEl);
+      resizeObserver.observe(rootEl);
+    }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('resize', syncImmediate, { passive: true });
+    window.addEventListener('load', syncImmediate, { passive: true });
+    window.addEventListener('pageshow', syncImmediate, { passive: true });
 
     return () => {
+      if (syncRafId) window.cancelAnimationFrame(syncRafId);
       if (rafId) window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', syncImmediate);
+      window.removeEventListener('load', syncImmediate);
+      window.removeEventListener('pageshow', syncImmediate);
     };
   }, [heroAnchorRef, reducedMotion]);
 
   return (
     <div
+      ref={rootRef}
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
+      className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden opacity-0 invisible transition-opacity duration-150 ease-out"
     >
       {/* Flat sibling Neutral-Grey M-Shaped Ground Floor Shadow (strictly outside preserve-3d!) */}
       <div
@@ -517,10 +590,6 @@ function ScrollMonogram3D({ uid, heroAnchorRef }) {
           <div
             ref={assemblyRef}
             className="brand-3d-assembly w-[258px] sm:w-[310px] lg:w-[395px] xl:w-[435px]"
-            style={{
-              transform:
-                'translate3d(0px, 0px, 0px) rotateX(10deg) rotateY(-22deg) rotateZ(-2deg) scale3d(1, 1, 1)',
-            }}
           >
             <ExtrudedMonogramGeometry uid={uid} />
           </div>

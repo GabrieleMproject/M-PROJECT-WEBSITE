@@ -60,7 +60,7 @@ function AppShell() {
 export default function App() {
   const reCaptchaKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
 
-  if (reCaptchaKey && typeof window !== 'undefined') {
+  if (reCaptchaKey) {
     return (
       <GoogleReCaptchaProvider reCaptchaKey={reCaptchaKey}>
         <AppShell />
